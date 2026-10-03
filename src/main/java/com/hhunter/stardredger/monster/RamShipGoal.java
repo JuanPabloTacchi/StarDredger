@@ -3,21 +3,15 @@ package com.hhunter.stardredger.monster;
 import com.hhunter.stardredger.StarDredgerConfig;
 import dev.ryanhcode.sable.companion.math.BoundingBox3dc;
 import dev.ryanhcode.sable.sublevel.SubLevel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumSet;
-import java.util.List;
 
 /**
  * Swims towards the closest player's ship and rams its hull, breaking the blocks at the impact point.
@@ -103,27 +97,12 @@ public class RamShipGoal extends Goal {
 
     // Breaks the ship blocks closest to the monster. Returns true if any block broke.
     private boolean ram() {
-        Level level = mob.level();
-        // Ship blocks live in Sable's plot grid; bring the monster into the ship's local space.
-        Vec3 local = ship.logicalPose().transformPositionInverse(mob.getBoundingBox().getCenter());
-        BlockPos localCenter = BlockPos.containing(local);
         int reach = (int) Math.ceil(mob.getBbWidth() / 2.0 + CONTACT_MARGIN);
+        int broken = ShipDamage.breakBlocksNear(ship, mob.getBoundingBox().getCenter(), reach,
+                StarDredgerConfig.MONSTER_BLOCKS_PER_HIT.get(), StarDredgerConfig.MONSTER_DROP_BROKEN_BLOCKS.get(), mob);
+        if (broken == 0) return false;
 
-        List<BlockPos> candidates = new ArrayList<>();
-        for (BlockPos pos : BlockPos.betweenClosed(localCenter.offset(-reach, -reach, -reach), localCenter.offset(reach, reach, reach))) {
-            BlockState state = level.getBlockState(pos);
-            if (!state.isAir() && state.getDestroySpeed(level, pos) >= 0) candidates.add(pos.immutable());
-        }
-        if (candidates.isEmpty()) return false;
-
-        candidates.sort(Comparator.comparingDouble(pos -> pos.distToCenterSqr(local)));
-        int blocksPerHit = StarDredgerConfig.MONSTER_BLOCKS_PER_HIT.get();
-        boolean dropBlocks = StarDredgerConfig.MONSTER_DROP_BROKEN_BLOCKS.get();
-        for (int i = 0; i < Math.min(blocksPerHit, candidates.size()); i++) {
-            level.destroyBlock(candidates.get(i), dropBlocks, mob);
-        }
-
-        level.playSound(null, mob.blockPosition(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.6F);
+        mob.level().playSound(null, mob.blockPosition(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.6F);
         return true;
     }
 }

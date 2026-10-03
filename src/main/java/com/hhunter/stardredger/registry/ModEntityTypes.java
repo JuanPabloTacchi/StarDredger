@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.registry;
 
 import com.hhunter.stardredger.StarDredger;
+import com.hhunter.stardredger.hallucination.PhantomRockEntity;
 import com.hhunter.stardredger.monster.SeaMonsterEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -14,7 +15,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *
  * Atributes:
  *     ENTITY_TYPES: Deferred register of the mod's entity types.
- *     SEA_MONSTER: Night monster that rams ships; sized like an Elder Guardian.
+ *     SEA_MONSTER: Monster that rams ships; sized like an Elder Guardian.
+ *     PHANTOM_ROCK: Hallucinated rock only its player sees, which still damages their ship.
  */
 public final class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
@@ -27,6 +29,17 @@ public final class ModEntityTypes {
                     .eyeHeight(0.99875F)
                     .clientTrackingRange(10)
                     .build(StarDredger.id("sea_monster").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PhantomRockEntity>> PHANTOM_ROCK =
+            ENTITY_TYPES.register("phantom_rock", () -> EntityType.Builder
+                    .<PhantomRockEntity>of(PhantomRockEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.5F)
+                    .noSave()
+                    .noSummon()
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .build(StarDredger.id("phantom_rock").toString()));
 
     private ModEntityTypes() {
     }

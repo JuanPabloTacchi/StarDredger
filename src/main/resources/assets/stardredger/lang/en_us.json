@@ -1,6 +1,7 @@
 {
   "block.stardredger.fishing_station": "Fishing Station",
   "entity.stardredger.sea_monster": "Sea Monster",
+  "entity.stardredger.phantom_rock": "Phantom Rock",
   "item.stardredger.sea_monster_spawn_egg": "Sea Monster Spawn Egg",
 
   "key.categories.stardredger": "StarDredger",
@@ -34,6 +35,13 @@
   "stardredger.configuration.monsterThreshold": "Monster Threshold",
   "stardredger.configuration.showMeter": "Show Madness Meter",
   "stardredger.configuration.vignetteStrength": "Madness Vignette Strength",
+  "stardredger.configuration.hallucinations": "Hallucinations",
+  "stardredger.configuration.eyesThreshold": "Eyes Threshold",
+  "stardredger.configuration.rocksThreshold": "Phantom Rocks Threshold",
+  "stardredger.configuration.phantomMonstersThreshold": "Phantom Monsters Threshold",
+  "stardredger.configuration.rockSpawnChance": "Phantom Rock Chance",
+  "stardredger.configuration.maxRocksPerPlayer": "Max Phantom Rocks per Player",
+  "stardredger.configuration.rockBlocksPerHit": "Blocks Broken per Phantom Rock",
   "stardredger.configuration.sea_monsters": "Sea Monsters",
   "stardredger.configuration.enabled": "Enabled",
   "stardredger.configuration.spawnChance": "Spawn Chance",

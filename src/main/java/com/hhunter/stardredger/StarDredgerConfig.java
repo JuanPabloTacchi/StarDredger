@@ -3,7 +3,7 @@ package com.hhunter.stardredger;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server-side configuration of StarDredger, stored per world and synced to clients.
+ * Server-side configuration of StarDredger, synced to clients on join (clients read the hallucination thresholds).
  *
  * Atributes:
  *     SPEC: Built config spec, registered as a SERVER config.
@@ -18,6 +18,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     MADNESS_DAY_FALL_PER_SECOND: Madness lost per second at sea during the day.
  *     MADNESS_LAND_FALL_PER_SECOND: Madness lost per second on land.
  *     MONSTER_MADNESS_THRESHOLD: Madness from which sea monsters hunt the player.
+ *     EYES_THRESHOLD: Madness from which hallucinated eyes appear.
+ *     ROCKS_THRESHOLD: Madness from which phantom rocks appear.
+ *     PHANTOM_MONSTERS_THRESHOLD: Madness from which phantom sea monsters appear.
+ *     ROCK_SPAWN_CHANCE: Chance per check of a phantom rock at full madness.
+ *     ROCKS_PER_PLAYER: Maximum phantom rocks at once for each player.
+ *     ROCK_BLOCKS_PER_HIT: Maximum ship blocks broken by a phantom rock.
  *     MONSTERS_ENABLED: Whether sea monsters spawn.
  *     MONSTER_SPAWN_CHANCE: Chance per spawn check that a monster spawns near a player on a ship,
  *         at full madness; scales down linearly to zero at the madness threshold.
@@ -44,6 +50,13 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.DoubleValue MADNESS_DAY_FALL_PER_SECOND;
     public static final ModConfigSpec.DoubleValue MADNESS_LAND_FALL_PER_SECOND;
     public static final ModConfigSpec.DoubleValue MONSTER_MADNESS_THRESHOLD;
+
+    public static final ModConfigSpec.DoubleValue EYES_THRESHOLD;
+    public static final ModConfigSpec.DoubleValue ROCKS_THRESHOLD;
+    public static final ModConfigSpec.DoubleValue PHANTOM_MONSTERS_THRESHOLD;
+    public static final ModConfigSpec.DoubleValue ROCK_SPAWN_CHANCE;
+    public static final ModConfigSpec.IntValue ROCKS_PER_PLAYER;
+    public static final ModConfigSpec.IntValue ROCK_BLOCKS_PER_HIT;
 
     public static final ModConfigSpec.BooleanValue MONSTERS_ENABLED;
     public static final ModConfigSpec.DoubleValue MONSTER_SPAWN_CHANCE;
@@ -93,6 +106,28 @@ public final class StarDredgerConfig {
         MONSTER_MADNESS_THRESHOLD = BUILDER
                 .comment("Madness from which sea monsters start hunting the player.")
                 .defineInRange("monsterThreshold", 50.0, 0.0, 100.0);
+        BUILDER.pop();
+
+        BUILDER.push("hallucinations");
+        EYES_THRESHOLD = BUILDER
+                .comment("Madness from which glowing eyes watch the player from the water. Only the player sees them.")
+                .defineInRange("eyesThreshold", 40.0, 0.0, 100.0);
+        ROCKS_THRESHOLD = BUILDER
+                .comment("Madness from which phantom rocks rise ahead of the player's ship.",
+                        "Only that player sees them, but they damage the ship like real rocks.")
+                .defineInRange("rocksThreshold", 60.0, 0.0, 100.0);
+        PHANTOM_MONSTERS_THRESHOLD = BUILDER
+                .comment("Madness from which phantom sea monsters swim at the player and vanish. Only the player sees them.")
+                .defineInRange("phantomMonstersThreshold", 75.0, 0.0, 100.0);
+        ROCK_SPAWN_CHANCE = BUILDER
+                .comment("Chance per check (every 5 seconds) of a phantom rock at full madness; scales down to zero at the threshold.")
+                .defineInRange("rockSpawnChance", 0.35, 0.0, 1.0);
+        ROCKS_PER_PLAYER = BUILDER
+                .comment("Maximum phantom rocks at once for each player.")
+                .defineInRange("maxRocksPerPlayer", 2, 0, 8);
+        ROCK_BLOCKS_PER_HIT = BUILDER
+                .comment("Maximum ship blocks broken when the ship hits a phantom rock.")
+                .defineInRange("rockBlocksPerHit", 4, 0, 27);
         BUILDER.pop();
 
         BUILDER.push("sea_monsters");

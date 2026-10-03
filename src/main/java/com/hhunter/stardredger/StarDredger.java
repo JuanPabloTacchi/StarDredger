@@ -1,6 +1,7 @@
 package com.hhunter.stardredger;
 
 import com.hhunter.stardredger.fishing.FishingSpotManager;
+import com.hhunter.stardredger.hallucination.PhantomRockSpawner;
 import com.hhunter.stardredger.madness.Madness;
 import com.hhunter.stardredger.madness.MadnessCommand;
 import com.hhunter.stardredger.monster.SeaMonsterSpawner;
@@ -52,6 +53,7 @@ public class StarDredger {
 
         NeoForge.EVENT_BUS.addListener(FishingSpotManager::onLevelTick);
         NeoForge.EVENT_BUS.addListener(SeaMonsterSpawner::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(PhantomRockSpawner::onLevelTick);
         NeoForge.EVENT_BUS.addListener(Madness::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(MadnessCommand::onRegisterCommands);
     }
