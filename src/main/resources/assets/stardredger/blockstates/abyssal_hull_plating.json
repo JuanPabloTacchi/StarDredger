@@ -1,22 +1,22 @@
 {
   "variants": {
     "integrity=1": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_1_ai"
     },
     "integrity=2": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_2_ai"
     },
     "integrity=3": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_3_ai"
     },
     "integrity=4": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_4_ai"
     },
     "integrity=5": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_5_ai"
     },
     "integrity=6": {
-      "model": "stardredger:block/abyssal_hull_plating"
+      "model": "stardredger:block/abyssal_hull_plating_integrity_6_ai"
     }
   }
 }

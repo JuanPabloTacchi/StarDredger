@@ -4,12 +4,14 @@ import com.hhunter.stardredger.StarDredger;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * Screen effects of madness: a tinted vignette that closes in as madness grows, and a placeholder meter.
+ * Screen effects of madness: a tinted vignette that closes in as madness grows, and an eye on the HUD
+ * that opens wider and turns bloodshot with it.
  */
 public final class MadnessOverlay {
     private static final float VIGNETTE_START = 25.0F;
@@ -21,12 +23,18 @@ public final class MadnessOverlay {
     private static final float PULSE_SPEED = 0.2F;
     private static final float PULSE_AMPLITUDE = 0.25F;
 
-    private static final int BAR_X = 6;
-    private static final int BAR_Y = 6;
-    private static final int BAR_WIDTH = 50;
-    private static final int BAR_HEIGHT = 4;
+    // Five 16x16 frames side by side, from closed to wide open and bloodshot.
+    private static final ResourceLocation EYE_TEXTURE = StarDredger.id("textures/gui/madness_eye_ai.png");
+    private static final int EYE_FRAMES = 5;
+    private static final int EYE_SIZE = 16;
+    // Madness at which each frame after the first starts showing.
+    private static final float[] EYE_FRAME_STARTS = {10.0F, 30.0F, 55.0F, 80.0F};
+    private static final int METER_X = 6;
+    private static final int METER_Y = 6;
+    private static final int BAR_WIDTH = 16;
+    private static final int BAR_HEIGHT = 2;
     private static final int BAR_BACKGROUND = 0x80000000;
-    private static final int BAR_FILL = 0xFF8A3FD1;
+    private static final int BAR_FILL = 0xFFB0303A;
 
     private MadnessOverlay() {
     }
@@ -87,7 +95,13 @@ public final class MadnessOverlay {
         float fraction = ClientMadness.fraction();
         if (fraction <= 0.0F) return;
 
-        graphics.fill(BAR_X - 1, BAR_Y - 1, BAR_X + BAR_WIDTH + 1, BAR_Y + BAR_HEIGHT + 1, BAR_BACKGROUND);
-        graphics.fill(BAR_X, BAR_Y, BAR_X + Math.round(BAR_WIDTH * fraction), BAR_Y + BAR_HEIGHT, BAR_FILL);
+        float madness = ClientMadness.get();
+        int frame = 0;
+        while (frame < EYE_FRAME_STARTS.length && madness >= EYE_FRAME_STARTS[frame]) frame++;
+        graphics.blit(EYE_TEXTURE, METER_X, METER_Y, frame * EYE_SIZE, 0, EYE_SIZE, EYE_SIZE, EYE_SIZE * EYE_FRAMES, EYE_SIZE);
+
+        int barY = METER_Y + EYE_SIZE + 1;
+        graphics.fill(METER_X, barY, METER_X + BAR_WIDTH, barY + BAR_HEIGHT, BAR_BACKGROUND);
+        graphics.fill(METER_X, barY, METER_X + Math.round(BAR_WIDTH * fraction), barY + BAR_HEIGHT, BAR_FILL);
     }
 }

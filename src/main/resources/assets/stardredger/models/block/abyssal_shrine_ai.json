@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "stardredger:block/abyssal_shrine_top_ai",
+    "bottom": "stardredger:block/abyssal_shrine_top_ai",
+    "side": "stardredger:block/abyssal_shrine_side_ai"
+  }
+}

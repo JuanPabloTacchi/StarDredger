@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/dark_prismarine"
+    "all": "stardredger:block/reinforced_planks_integrity_3_ai"
   }
 }

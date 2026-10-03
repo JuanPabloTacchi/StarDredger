@@ -1,22 +1,22 @@
 {
   "variants": {
     "integrity=1": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_1_ai"
     },
     "integrity=2": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_2_ai"
     },
     "integrity=3": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_3_ai"
     },
     "integrity=4": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_3_ai"
     },
     "integrity=5": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_3_ai"
     },
     "integrity=6": {
-      "model": "stardredger:block/reinforced_planks"
+      "model": "stardredger:block/reinforced_planks_integrity_3_ai"
     }
   }
 }

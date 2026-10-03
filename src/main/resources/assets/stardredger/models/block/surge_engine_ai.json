@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "stardredger:block/surge_engine_top_ai",
+    "bottom": "stardredger:block/surge_engine_top_ai",
+    "side": "stardredger:block/surge_engine_side_ai"
+  }
+}

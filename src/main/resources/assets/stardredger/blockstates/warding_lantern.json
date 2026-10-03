@@ -1,16 +1,16 @@
 {
   "variants": {
     "charged=true,lit=true": {
-      "model": "stardredger:block/warding_lantern_lit"
+      "model": "stardredger:block/warding_lantern_lit_ai"
     },
     "charged=false,lit=true": {
-      "model": "stardredger:block/warding_lantern_lit"
+      "model": "stardredger:block/warding_lantern_lit_ai"
     },
     "charged=true,lit=false": {
-      "model": "stardredger:block/warding_lantern_charged"
+      "model": "stardredger:block/warding_lantern_charged_ai"
     },
     "charged=false,lit=false": {
-      "model": "stardredger:block/warding_lantern_spent"
+      "model": "stardredger:block/warding_lantern_spent_ai"
     }
   }
 }

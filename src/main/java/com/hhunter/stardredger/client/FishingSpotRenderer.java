@@ -1,18 +1,18 @@
 package com.hhunter.stardredger.client;
 
 import com.hhunter.stardredger.fishing.FishingSpot;
+import com.hhunter.stardredger.registry.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * Draws fishing spots on the client with placeholder glow particles, visible from afar.
+ * Draws fishing spots on the client with rising glow particles, visible from afar.
  */
 public final class FishingSpotRenderer {
     private static final int TICKS_BETWEEN_BURSTS = 4;
@@ -48,10 +48,10 @@ public final class FishingSpotRenderer {
                 double radius = random.nextDouble() * random.nextDouble() * 3.0;
                 double x = center.x + Math.cos(angle) * radius;
                 double z = center.z + Math.sin(angle) * radius;
-                spawn(minecraft, ParticleTypes.GLOW, x, center.y, z, 0.05, scale);
+                spawn(minecraft, ModParticles.FISHING_SPOT_GLOW.get(), x, center.y, z, 0.03, scale);
             }
             if (random.nextInt(3) == 0) {
-                spawn(minecraft, ParticleTypes.END_ROD, center.x, center.y + 0.2, center.z, 0.08, scale);
+                spawn(minecraft, ModParticles.FISHING_SPOT_GLOW.get(), center.x, center.y + 0.2, center.z, 0.08, scale * 1.5F);
             }
         }
     }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "stardredger:block/surge_engine"
+      "model": "stardredger:block/surge_engine_ai"
     }
   }
 }

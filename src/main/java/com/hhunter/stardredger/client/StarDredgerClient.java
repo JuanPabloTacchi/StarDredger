@@ -33,6 +33,7 @@ public class StarDredgerClient {
 
         modEventBus.addListener(ModKeyMappings::onRegisterKeyMappings);
         modEventBus.addListener(MadnessOverlay::onRegisterGuiLayers);
+        modEventBus.addListener(ModParticleProviders::onRegisterParticleProviders);
         // Placeholder look: the sea monster reuses the Elder Guardian's model and texture.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), ElderGuardianRenderer::new);

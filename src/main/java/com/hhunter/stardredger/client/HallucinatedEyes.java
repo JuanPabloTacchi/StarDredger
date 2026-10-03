@@ -1,10 +1,10 @@
 package com.hhunter.stardredger.client;
 
 import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.registry.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +36,6 @@ public final class HallucinatedEyes {
     // Chance per tick of a new pair while below the cap, from the threshold up to full madness.
     private static final float MIN_CHANCE = 1.0F / 100.0F;
     private static final float MAX_CHANCE = 1.0F / 4.0F;
-    private static final DustParticleOptions EYE_GLOW = new DustParticleOptions(new Vector3f(1.0F, 0.15F, 0.1F), 0.9F);
 
     private static final List<Eyes> EYES = new ArrayList<>();
 
@@ -101,8 +99,8 @@ public final class HallucinatedEyes {
         // The two eyes sit side by side, facing the player.
         Vec3 toPlayer = player.position().subtract(pos);
         Vec3 side = new Vec3(-toPlayer.z, 0, toPlayer.x).normalize().scale(EYE_SPACING);
-        level.addAlwaysVisibleParticle(EYE_GLOW, pos.x + side.x, pos.y, pos.z + side.z, 0, 0, 0);
-        level.addAlwaysVisibleParticle(EYE_GLOW, pos.x - side.x, pos.y, pos.z - side.z, 0, 0, 0);
+        level.addAlwaysVisibleParticle(ModParticles.HALLUCINATED_EYE.get(), pos.x + side.x, pos.y, pos.z + side.z, 0, 0, 0);
+        level.addAlwaysVisibleParticle(ModParticles.HALLUCINATED_EYE.get(), pos.x - side.x, pos.y, pos.z - side.z, 0, 0, 0);
     }
 
     private static Vec3 pickWaterSurface(ClientLevel level, Player player, RandomSource random) {

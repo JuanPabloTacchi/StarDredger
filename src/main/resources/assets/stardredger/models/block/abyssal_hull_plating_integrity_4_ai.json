@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "stardredger:block/abyssal_hull_plating_integrity_4_ai"
+  }
+}

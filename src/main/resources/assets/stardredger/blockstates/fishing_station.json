@@ -1,5 +1,7 @@
 {
   "variants": {
-    "": { "model": "stardredger:block/fishing_station" }
+    "": {
+      "model": "stardredger:block/fishing_station_ai"
+    }
   }
 }
