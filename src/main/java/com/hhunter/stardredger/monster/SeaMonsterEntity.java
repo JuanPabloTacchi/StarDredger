@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
  * Placeholder built on the Elder Guardian: it reuses its model and movement but drops its laser,
  * mining fatigue curse and home restriction.
  */
-public class SeaMonsterEntity extends ElderGuardian {
+public class SeaMonsterEntity extends ElderGuardian implements Banishable {
     private final ShipHunterRetreat retreat = new ShipHunterRetreat();
 
     /**
@@ -56,11 +56,12 @@ public class SeaMonsterEntity extends ElderGuardian {
     @Override
     protected void customServerAiStep() {
         // Skips the Elder Guardian's mining fatigue and home restriction on purpose.
-        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) leave();
+        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) banish();
     }
 
     // Sinks into the depths: a burst of bubbles, then the monster is gone.
-    private void leave() {
+    @Override
+    public void banish() {
         if (level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), getY(), getZ(), 40,
                     getBbWidth() / 2, getBbHeight() / 2, getBbWidth() / 2, 0.1);

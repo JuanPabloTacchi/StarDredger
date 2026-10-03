@@ -1,6 +1,8 @@
 {
   "values": [
     "stardredger:abyssal_hull_plating",
-    "stardredger:abyssal_shrine"
+    "stardredger:abyssal_shrine",
+    "stardredger:surge_engine",
+    "stardredger:warding_lantern"
   ]
 }

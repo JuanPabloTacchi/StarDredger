@@ -2,6 +2,7 @@ package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
 import com.hhunter.stardredger.madness.Madness;
+import com.hhunter.stardredger.powers.Wards;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +42,7 @@ public final class LeviathanSpawner {
 
         for (ServerPlayer player : level.players()) {
             if (ShipTargets.huntableShipOf(player) == null) continue;
+            if (Wards.isWarded(level, player.position())) continue;
             if (!level.getBiome(player.blockPosition()).is(BiomeTags.IS_DEEP_OCEAN)) continue;
 
             double chance = StarDredgerConfig.LEVIATHAN_SPAWN_CHANCE.get()

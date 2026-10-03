@@ -2,6 +2,7 @@ package com.hhunter.stardredger.hallucination;
 
 import com.hhunter.stardredger.StarDredgerConfig;
 import com.hhunter.stardredger.madness.Madness;
+import com.hhunter.stardredger.powers.Wards;
 import com.hhunter.stardredger.monster.ShipTargets;
 import dev.ryanhcode.sable.companion.math.BoundingBox3dc;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -55,6 +56,7 @@ public final class PhantomRockSpawner {
             if (madness < threshold) continue;
             SubLevel ship = ShipTargets.huntableShipOf(player);
             if (ship == null) continue;
+            if (Wards.isWarded(level, player.position())) continue;
 
             double progress = threshold >= Madness.MAX ? 1.0 : (madness - threshold) / (Madness.MAX - threshold);
             double chance = StarDredgerConfig.ROCK_SPAWN_CHANCE.get() * progress / CHECKS_PER_CHANCE_PERIOD;

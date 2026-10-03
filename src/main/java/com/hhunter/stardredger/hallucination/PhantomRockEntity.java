@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.hallucination;
 
 import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.monster.Banishable;
 import com.hhunter.stardredger.monster.ShipDamage;
 import com.hhunter.stardredger.monster.ShipTargets;
 import com.hhunter.stardredger.registry.ModEntityTypes;
@@ -32,7 +33,7 @@ import java.util.UUID;
  * Atributes:
  *     target: UUID of the only player who sees the rock and whose ship it can damage.
  */
-public class PhantomRockEntity extends Entity {
+public class PhantomRockEntity extends Entity implements Banishable {
     private static final int LIFETIME_TICKS = 600;
     private static final double MAX_TARGET_DISTANCE = 96.0;
 
@@ -112,6 +113,17 @@ public class PhantomRockEntity extends Entity {
         level.sendParticles(player, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()), true,
                 center.x, center.y, center.z, 60, getBbWidth() / 2, getBbHeight() / 2, getBbWidth() / 2, 0.2);
         player.playNotifySound(SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.5F, 0.6F);
+        discard();
+    }
+
+    // Crumbles into dust; only its player sees it.
+    @Override
+    public void banish() {
+        if (level() instanceof ServerLevel level && target != null && level.getPlayerByUUID(target) instanceof ServerPlayer player) {
+            Vec3 center = getBoundingBox().getCenter();
+            level.sendParticles(player, ParticleTypes.CLOUD, true, center.x, center.y, center.z, 30,
+                    getBbWidth() / 2, getBbHeight() / 2, getBbWidth() / 2, 0.02);
+        }
         discard();
     }
 

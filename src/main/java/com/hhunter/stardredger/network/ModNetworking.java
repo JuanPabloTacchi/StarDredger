@@ -23,5 +23,6 @@ public final class ModNetworking {
         registrar.playToClient(FishingSpotsPayload.TYPE, FishingSpotsPayload.STREAM_CODEC, FishingSpotsPayload::handle);
         registrar.playToClient(MadnessPayload.TYPE, MadnessPayload.STREAM_CODEC, MadnessPayload::handle);
         registrar.playToServer(ShipFishPayload.TYPE, ShipFishPayload.STREAM_CODEC, ShipFishPayload::handle);
+        registrar.playToServer(ShipSurgePayload.TYPE, ShipSurgePayload.STREAM_CODEC, ShipSurgePayload::handle);
     }
 }

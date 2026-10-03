@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  *
  * Placeholder built on the Elder Guardian model, blown up four times.
  */
-public class LeviathanEntity extends ElderGuardian {
+public class LeviathanEntity extends ElderGuardian implements Banishable {
     private static final double PASS_SPEED = 0.25;
     private static final double CHARGE_SPEED = 0.6;
     private static final double DIVE_SPEED = 0.12;
@@ -150,6 +150,14 @@ public class LeviathanEntity extends ElderGuardian {
         Vec3 next = position().add(heading.scale(PASS_SPEED));
         swimTo(next.x, getY() - DIVE_SPEED, next.z, PASS_SPEED);
         if (phaseTicks >= DIVE_DURATION_TICKS) discard();
+    }
+
+    // Abandons any charge and dives away.
+    @Override
+    public void banish() {
+        if (phase == Phase.DIVING) return;
+        if (ramGoal != null) goalSelector.removeGoal(ramGoal);
+        startPhase(Phase.DIVING);
     }
 
     private void startPhase(Phase next) {

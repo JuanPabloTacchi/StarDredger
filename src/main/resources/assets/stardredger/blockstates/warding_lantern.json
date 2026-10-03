@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charged=true,lit=true": {
+      "model": "stardredger:block/warding_lantern_lit"
+    },
+    "charged=false,lit=true": {
+      "model": "stardredger:block/warding_lantern_lit"
+    },
+    "charged=true,lit=false": {
+      "model": "stardredger:block/warding_lantern_charged"
+    },
+    "charged=false,lit=false": {
+      "model": "stardredger:block/warding_lantern_spent"
+    }
+  }
+}

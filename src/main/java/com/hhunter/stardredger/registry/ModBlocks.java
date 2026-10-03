@@ -2,6 +2,8 @@ package com.hhunter.stardredger.registry;
 
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.economy.ReinforcedBlock;
+import com.hhunter.stardredger.powers.SurgeEngineBlock;
+import com.hhunter.stardredger.powers.WardingLanternBlock;
 import com.hhunter.stardredger.shipfishing.FishingStationBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -19,6 +21,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     REINFORCED_PLANKS: Ship planks that take 3 hits from sea threats.
  *     ABYSSAL_HULL_PLATING: Ship plating that takes 6 hits from sea threats.
  *     ABYSSAL_SHRINE: Job site of the Deep Angler villager.
+ *     SURGE_ENGINE: Ship block that pushes the ship forward for a while, costing madness.
+ *     WARDING_LANTERN: Block that banishes sea threats around it while lit, then recharges.
  */
 public final class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(StarDredger.MOD_ID);
@@ -49,6 +53,21 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .lightLevel(state -> 7)
                     .sound(SoundType.STONE));
+
+    public static final DeferredBlock<SurgeEngineBlock> SURGE_ENGINE = BLOCKS.register("surge_engine",
+            () -> new SurgeEngineBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)));
+
+    public static final DeferredBlock<WardingLanternBlock> WARDING_LANTERN = BLOCKS.register("warding_lantern",
+            () -> new WardingLanternBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIAMOND)
+                    .strength(2.0F)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(WardingLanternBlock::lightLevel)
+                    .sound(SoundType.GLASS)));
 
     private ModBlocks() {
     }

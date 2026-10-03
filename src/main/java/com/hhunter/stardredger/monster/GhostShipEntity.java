@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * Ghost ship drawn by madness. It appears far away and drifts, watching; when a player's ship
  * comes close it glides after it on the surface and rams it. Cannot be harmed by normal means.
  */
-public class GhostShipEntity extends Monster {
+public class GhostShipEntity extends Monster implements Banishable {
     // Blocks per tick at full speed.
     private static final double GLIDE_SPEED = 0.35;
     private static final float MAX_TURN_PER_TICK = 6.0F;
@@ -133,11 +133,12 @@ public class GhostShipEntity extends Monster {
 
     @Override
     protected void customServerAiStep() {
-        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) fadeAway();
+        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) banish();
     }
 
     // Dissolves into wandering souls, then the ghost ship is gone.
-    private void fadeAway() {
+    @Override
+    public void banish() {
         if (level() instanceof ServerLevel level) {
             level.sendParticles(ParticleTypes.SOUL, getX(), getY() + getBbHeight() / 2, getZ(), 50,
                     getBbWidth() / 2, getBbHeight() / 2, getBbWidth() / 2, 0.05);

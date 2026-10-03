@@ -2,6 +2,7 @@ package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
 import com.hhunter.stardredger.madness.Madness;
+import com.hhunter.stardredger.powers.Wards;
 import com.hhunter.stardredger.registry.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -41,6 +42,7 @@ public final class SeaMonsterSpawner {
 
         for (ServerPlayer player : level.players()) {
             if (ShipTargets.huntableShipOf(player) == null || !Madness.attractsMonsters(player)) continue;
+            if (Wards.isWarded(level, player.position())) continue;
             if (level.random.nextDouble() >= spawnChance(player)) continue;
             if (countMonstersNear(level, player) >= StarDredgerConfig.MONSTERS_PER_PLAYER.get()) continue;
             trySpawnNear(level, player);

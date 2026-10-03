@@ -23,6 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     ABYSSAL_HULL_PLATING: Block item of the abyssal hull plating.
  *     ABYSSAL_SHRINE: Block item of the abyssal shrine.
  *     CALMING_TEA: Drink that soothes madness.
+ *     SURGE_ENGINE: Block item of the surge engine.
+ *     WARDING_LANTERN: Block item of the warding lantern.
  *     THREE_EYED_COD: Aberrant cod, caught at night in the ocean, likelier with madness.
  *     HOLLOW_SALMON: Aberrant salmon, same conditions.
  *     WEEPING_ANGELFISH: Aberrant tropical fish, same conditions.
@@ -38,6 +40,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> REINFORCED_PLANKS = ITEMS.registerSimpleBlockItem(ModBlocks.REINFORCED_PLANKS);
     public static final DeferredItem<BlockItem> ABYSSAL_HULL_PLATING = ITEMS.registerSimpleBlockItem(ModBlocks.ABYSSAL_HULL_PLATING);
     public static final DeferredItem<BlockItem> ABYSSAL_SHRINE = ITEMS.registerSimpleBlockItem(ModBlocks.ABYSSAL_SHRINE);
+    public static final DeferredItem<BlockItem> SURGE_ENGINE = ITEMS.registerSimpleBlockItem(ModBlocks.SURGE_ENGINE);
+    public static final DeferredItem<BlockItem> WARDING_LANTERN = ITEMS.registerSimpleBlockItem(ModBlocks.WARDING_LANTERN);
 
     public static final DeferredItem<CalmingTeaItem> CALMING_TEA = ITEMS.register("calming_tea",
             () -> new CalmingTeaItem(new Item.Properties().stacksTo(16), 35.0F));
@@ -80,6 +84,8 @@ public final class ModItems {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(FISHING_STATION);
             event.accept(ABYSSAL_SHRINE);
+            event.accept(SURGE_ENGINE);
+            event.accept(WARDING_LANTERN);
         } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(REINFORCED_PLANKS);
             event.accept(ABYSSAL_HULL_PLATING);

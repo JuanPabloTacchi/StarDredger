@@ -39,6 +39,13 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     LEVIATHAN_MADNESS_BONUS: Chance added to LEVIATHAN_SPAWN_CHANCE at full madness.
  *     LEVIATHAN_ATTACK_CHANCE: Chance that a passing leviathan turns and charges the ship.
  *     LEVIATHAN_BLOCKS_PER_HIT: Maximum ship blocks broken by a leviathan's charge.
+ *     SURGE_SPEED: Speed in blocks per second a surge engine pushes its ship up to.
+ *     SURGE_DURATION: Ticks a surge lasts.
+ *     SURGE_COOLDOWN: Ticks before a surge engine can be used again.
+ *     SURGE_MADNESS_COST: Madness gained by the player who fires a surge engine.
+ *     WARD_RADIUS: Radius in blocks a warding lantern protects.
+ *     WARD_DURATION: Ticks a warding lantern stays lit.
+ *     WARD_RECHARGE: Ticks a warding lantern needs to recharge after burning out.
  */
 public final class StarDredgerConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -78,6 +85,14 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.DoubleValue LEVIATHAN_MADNESS_BONUS;
     public static final ModConfigSpec.DoubleValue LEVIATHAN_ATTACK_CHANCE;
     public static final ModConfigSpec.IntValue LEVIATHAN_BLOCKS_PER_HIT;
+
+    public static final ModConfigSpec.DoubleValue SURGE_SPEED;
+    public static final ModConfigSpec.IntValue SURGE_DURATION;
+    public static final ModConfigSpec.IntValue SURGE_COOLDOWN;
+    public static final ModConfigSpec.DoubleValue SURGE_MADNESS_COST;
+    public static final ModConfigSpec.IntValue WARD_RADIUS;
+    public static final ModConfigSpec.IntValue WARD_DURATION;
+    public static final ModConfigSpec.IntValue WARD_RECHARGE;
 
     static {
         BUILDER.push("fishing_spots");
@@ -188,6 +203,30 @@ public final class StarDredgerConfig {
         LEVIATHAN_BLOCKS_PER_HIT = BUILDER
                 .comment("Maximum ship blocks broken by a leviathan's charge.")
                 .defineInRange("blocksPerHit", 60, 0, 500);
+        BUILDER.pop();
+
+        BUILDER.push("powers");
+        SURGE_SPEED = BUILDER
+                .comment("Speed in blocks per second a surge engine pushes its ship up to, along its current heading.")
+                .defineInRange("surgeSpeed", 14.0, 1.0, 100.0);
+        SURGE_DURATION = BUILDER
+                .comment("Ticks a surge lasts.")
+                .defineInRange("surgeDurationTicks", 160, 20, 2400);
+        SURGE_COOLDOWN = BUILDER
+                .comment("Ticks before a surge engine can be used again.")
+                .defineInRange("surgeCooldownTicks", 1200, 0, 72000);
+        SURGE_MADNESS_COST = BUILDER
+                .comment("Madness gained by the player who fires a surge engine.")
+                .defineInRange("surgeMadnessCost", 15.0, 0.0, 100.0);
+        WARD_RADIUS = BUILDER
+                .comment("Radius in blocks a lit warding lantern protects from sea threats.")
+                .defineInRange("wardRadius", 48, 4, 256);
+        WARD_DURATION = BUILDER
+                .comment("Ticks a warding lantern stays lit.")
+                .defineInRange("wardDurationTicks", 1200, 20, 72000);
+        WARD_RECHARGE = BUILDER
+                .comment("Ticks a warding lantern needs to recharge after burning out.")
+                .defineInRange("wardRechargeTicks", 6000, 0, 720000);
         BUILDER.pop();
     }
 

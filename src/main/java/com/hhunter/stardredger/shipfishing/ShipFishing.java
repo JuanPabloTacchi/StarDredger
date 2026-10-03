@@ -9,7 +9,6 @@ import com.wdiscute.starcatcher.registry.SCDataComponents;
 import com.wdiscute.starcatcher.registry.tackleskin.AbstractTackleSkin;
 import com.wdiscute.utils.MaybeStack;
 import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -70,26 +69,12 @@ public final class ShipFishing {
      *     player: Player who pressed the ship fishing key.
      */
     public static void tryStartFromHelm(ServerPlayer player) {
-        SubLevel ship = Sable.HELPER.getTrackingOrVehicleSubLevel(player);
-        if (ship == null) {
+        if (Sable.HELPER.getTrackingOrVehicleSubLevel(player) == null) {
             fail(player, "message.stardredger.station.not_on_ship");
             return;
         }
 
-        FishingStationBlockEntity closest = null;
-        double closestDistance = Double.MAX_VALUE;
-        for (FishingStationBlockEntity station : FishingStationBlockEntity.loadedServerStations()) {
-            if (station.getLevel() != player.level() || station.isRemoved()) continue;
-            if (Sable.HELPER.getContaining(station) != ship) continue;
-
-            double distance = Sable.HELPER.distanceSquaredWithSubLevels(player.level(),
-                    player.position(), station.getBlockPos().getCenter());
-            if (distance < closestDistance) {
-                closest = station;
-                closestDistance = distance;
-            }
-        }
-
+        FishingStationBlockEntity closest = ShipBlockEntities.closestOnShipOf(player, FishingStationBlockEntity.loadedServerStations());
         if (closest == null) {
             fail(player, "message.stardredger.station.none_on_ship");
             return;
