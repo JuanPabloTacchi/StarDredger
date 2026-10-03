@@ -73,7 +73,8 @@ public class GhostShipEntity extends Monster {
                 glideTarget = null;
             }
         };
-        goalSelector.addGoal(1, new RamShipGoal(this, glide, StarDredgerConfig.GHOST_SHIP_ENGAGE_RANGE::get, 1.0));
+        goalSelector.addGoal(1, new RamShipGoal(this, glide, StarDredgerConfig.GHOST_SHIP_ENGAGE_RANGE::get,
+                StarDredgerConfig.MONSTER_BLOCKS_PER_HIT::get, 1.0));
     }
 
     @Override

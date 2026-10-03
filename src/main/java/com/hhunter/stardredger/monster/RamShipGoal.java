@@ -13,6 +13,7 @@ import org.joml.Vector3d;
 
 import java.util.EnumSet;
 import java.util.function.DoubleSupplier;
+import java.util.function.IntSupplier;
 
 /**
  * Hunts the closest player's ship and rams its hull, breaking the blocks at the impact point.
@@ -26,10 +27,12 @@ public class RamShipGoal extends Goal {
     private final PathfinderMob mob;
     private final ShipHunterMovement movement;
     private final DoubleSupplier engageRange;
+    private final IntSupplier blocksPerHit;
     private final double speedModifier;
     private Player target;
     private SubLevel ship;
     private int cooldown;
+    private int rams;
 
     /**
      * Creates the goal.
@@ -38,12 +41,15 @@ public class RamShipGoal extends Goal {
      *     mob: Hunter that rams ships.
      *     movement: How the hunter moves towards the ship.
      *     engageRange: Distance to a player on a ship at which the hunt starts.
+     *     blocksPerHit: Maximum ship blocks broken by each ram.
      *     speedModifier: Speed multiplier of the hunter while chasing.
      */
-    public RamShipGoal(PathfinderMob mob, ShipHunterMovement movement, DoubleSupplier engageRange, double speedModifier) {
+    public RamShipGoal(PathfinderMob mob, ShipHunterMovement movement, DoubleSupplier engageRange,
+                       IntSupplier blocksPerHit, double speedModifier) {
         this.mob = mob;
         this.movement = movement;
         this.engageRange = engageRange;
+        this.blocksPerHit = blocksPerHit;
         this.speedModifier = speedModifier;
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
@@ -54,6 +60,14 @@ public class RamShipGoal extends Goal {
      */
     public boolean isHunting() {
         return ship != null;
+    }
+
+    /**
+     * Returns:
+     *     Number of rams that broke at least one block since the goal was created.
+     */
+    public int rams() {
+        return rams;
     }
 
     @Override
@@ -68,7 +82,8 @@ public class RamShipGoal extends Goal {
     public boolean canContinueToUse() {
         if (target == null || ship == null || ship.isRemoved()) return false;
         if (ShipTargets.huntableShipOf(target) != ship) return false;
-        double giveUpDistance = StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE.get();
+        // Hunters that engage from afar must not give up before they arrive.
+        double giveUpDistance = Math.max(StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE.get(), engageRange.getAsDouble());
         return target.distanceToSqr(mob) <= giveUpDistance * giveUpDistance;
     }
 
@@ -112,9 +127,10 @@ public class RamShipGoal extends Goal {
     private boolean ram() {
         int reach = (int) Math.ceil(mob.getBbWidth() / 2.0 + CONTACT_MARGIN);
         int broken = ShipDamage.breakBlocksNear(ship, mob.getBoundingBox().getCenter(), reach,
-                StarDredgerConfig.MONSTER_BLOCKS_PER_HIT.get(), StarDredgerConfig.MONSTER_DROP_BROKEN_BLOCKS.get(), mob);
+                blocksPerHit.getAsInt(), StarDredgerConfig.MONSTER_DROP_BROKEN_BLOCKS.get(), mob);
         if (broken == 0) return false;
 
+        rams++;
         mob.level().playSound(null, mob.blockPosition(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.HOSTILE, 1.0F, 0.6F);
         return true;
     }

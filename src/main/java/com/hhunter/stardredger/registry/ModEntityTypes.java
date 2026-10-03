@@ -3,10 +3,12 @@ package com.hhunter.stardredger.registry;
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.hallucination.PhantomRockEntity;
 import com.hhunter.stardredger.monster.GhostShipEntity;
+import com.hhunter.stardredger.monster.LeviathanEntity;
 import com.hhunter.stardredger.monster.SeaMonsterEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -18,6 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     ENTITY_TYPES: Deferred register of the mod's entity types.
  *     SEA_MONSTER: Monster that rams ships; sized like an Elder Guardian.
  *     GHOST_SHIP: Ghost ship drawn by madness that rams players' ships.
+ *     LEVIATHAN: Gigantic creature that passes by in the deep ocean and rarely charges ships.
  *     PHANTOM_ROCK: Hallucinated rock only its player sees, which still damages their ship.
  */
 public final class ModEntityTypes {
@@ -39,6 +42,15 @@ public final class ModEntityTypes {
                     .fireImmune()
                     .clientTrackingRange(10)
                     .build(StarDredger.id("ghost_ship").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LeviathanEntity>> LEVIATHAN =
+            ENTITY_TYPES.register("leviathan", () -> EntityType.Builder
+                    .of(LeviathanEntity::new, MobCategory.MONSTER)
+                    .sized(8.0F, 8.0F)
+                    .eyeHeight(4.0F)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .build(StarDredger.id("leviathan").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PhantomRockEntity>> PHANTOM_ROCK =
             ENTITY_TYPES.register("phantom_rock", () -> EntityType.Builder
@@ -63,5 +75,6 @@ public final class ModEntityTypes {
     public static void onCreateAttributes(EntityAttributeCreationEvent event) {
         event.put(SEA_MONSTER.get(), SeaMonsterEntity.createAttributes().build());
         event.put(GHOST_SHIP.get(), GhostShipEntity.createAttributes().build());
+        event.put(LEVIATHAN.get(), SeaMonsterEntity.createAttributes().add(Attributes.MAX_HEALTH, 1000.0).build());
     }
 }

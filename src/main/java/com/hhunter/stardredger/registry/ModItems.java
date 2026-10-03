@@ -24,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     GRINNING_PUFFERFISH: Aberrant pufferfish, same conditions.
  *     SEA_MONSTER_SPAWN_EGG: Spawn egg of the sea monster.
  *     GHOST_SHIP_SPAWN_EGG: Spawn egg of the ghost ship.
+ *     LEVIATHAN_SPAWN_EGG: Spawn egg of the leviathan; it passes by without attacking.
  */
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(StarDredger.MOD_ID);
@@ -47,6 +48,9 @@ public final class ModItems {
 
     public static final DeferredItem<DeferredSpawnEggItem> GHOST_SHIP_SPAWN_EGG = ITEMS.register("ghost_ship_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntityTypes.GHOST_SHIP, 0x3A3F2E, 0x9EF5E0, new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> LEVIATHAN_SPAWN_EGG = ITEMS.register("leviathan_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.LEVIATHAN, 0x10141C, 0x4B6B7A, new Item.Properties()));
 
     private ModItems() {
     }
@@ -72,6 +76,7 @@ public final class ModItems {
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(SEA_MONSTER_SPAWN_EGG);
             event.accept(GHOST_SHIP_SPAWN_EGG);
+            event.accept(LEVIATHAN_SPAWN_EGG);
         }
     }
 }

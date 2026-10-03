@@ -35,6 +35,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     MONSTER_ATTACK_COOLDOWN: Ticks between two rams of the same monster.
  *     MONSTER_BLOCKS_PER_HIT: Maximum ship blocks broken by each ram.
  *     MONSTER_DROP_BROKEN_BLOCKS: Whether ship blocks broken by monsters drop as items.
+ *     LEVIATHAN_SPAWN_CHANCE: Chance per check that a leviathan passes by a player on a ship in the deep ocean.
+ *     LEVIATHAN_MADNESS_BONUS: Chance added to LEVIATHAN_SPAWN_CHANCE at full madness.
+ *     LEVIATHAN_ATTACK_CHANCE: Chance that a passing leviathan turns and charges the ship.
+ *     LEVIATHAN_BLOCKS_PER_HIT: Maximum ship blocks broken by a leviathan's charge.
  */
 public final class StarDredgerConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -69,6 +73,11 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.IntValue MONSTER_ATTACK_COOLDOWN;
     public static final ModConfigSpec.IntValue MONSTER_BLOCKS_PER_HIT;
     public static final ModConfigSpec.BooleanValue MONSTER_DROP_BROKEN_BLOCKS;
+
+    public static final ModConfigSpec.DoubleValue LEVIATHAN_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue LEVIATHAN_MADNESS_BONUS;
+    public static final ModConfigSpec.DoubleValue LEVIATHAN_ATTACK_CHANCE;
+    public static final ModConfigSpec.IntValue LEVIATHAN_BLOCKS_PER_HIT;
 
     static {
         BUILDER.push("fishing_spots");
@@ -164,6 +173,21 @@ public final class StarDredgerConfig {
         MONSTER_DROP_BROKEN_BLOCKS = BUILDER
                 .comment("Whether ship blocks broken by monsters drop as items.")
                 .define("dropBrokenBlocks", false);
+        BUILDER.pop();
+
+        BUILDER.push("leviathan");
+        LEVIATHAN_SPAWN_CHANCE = BUILDER
+                .comment("Chance per check (every 30 seconds) that a leviathan passes by a player on a ship in the deep ocean.")
+                .defineInRange("spawnChance", 0.01, 0.0, 1.0);
+        LEVIATHAN_MADNESS_BONUS = BUILDER
+                .comment("Chance added to spawnChance at full madness, scaling linearly with madness.")
+                .defineInRange("madnessBonus", 0.03, 0.0, 1.0);
+        LEVIATHAN_ATTACK_CHANCE = BUILDER
+                .comment("Chance that a passing leviathan turns and charges the player's ship.")
+                .defineInRange("attackChance", 0.05, 0.0, 1.0);
+        LEVIATHAN_BLOCKS_PER_HIT = BUILDER
+                .comment("Maximum ship blocks broken by a leviathan's charge.")
+                .defineInRange("blocksPerHit", 60, 0, 500);
         BUILDER.pop();
     }
 

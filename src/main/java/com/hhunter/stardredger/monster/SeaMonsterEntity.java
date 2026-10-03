@@ -47,7 +47,7 @@ public class SeaMonsterEntity extends ElderGuardian {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(1, new RamShipGoal(this, ShipHunterMovement.navigation(this),
-                StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE::get, 1.8));
+                StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE::get, StarDredgerConfig.MONSTER_BLOCKS_PER_HIT::get, 1.8));
         goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 80));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 12.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
