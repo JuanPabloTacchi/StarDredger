@@ -14,8 +14,13 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     SPOT_RADIUS: Horizontal radius in which a fishing station counts as over a spot.
  *     MIN_CATCHES: Minimum catches a spot yields before depleting.
  *     MAX_CATCHES: Maximum catches a spot yields before depleting.
+ *     MADNESS_RISE_PER_SECOND: Madness gained per second at sea at night.
+ *     MADNESS_DAY_FALL_PER_SECOND: Madness lost per second at sea during the day.
+ *     MADNESS_LAND_FALL_PER_SECOND: Madness lost per second on land.
+ *     MONSTER_MADNESS_THRESHOLD: Madness from which sea monsters hunt the player.
  *     MONSTERS_ENABLED: Whether sea monsters spawn.
- *     MONSTER_SPAWN_CHANCE: Chance per spawn check that a monster spawns near a player on a ship.
+ *     MONSTER_SPAWN_CHANCE: Chance per spawn check that a monster spawns near a player on a ship,
+ *         at full madness; scales down linearly to zero at the madness threshold.
  *     MONSTERS_PER_PLAYER: Maximum sea monsters near each player.
  *     MONSTER_SPAWN_MIN_DISTANCE: Minimum horizontal distance from the player at which a monster spawns.
  *     MONSTER_SPAWN_MAX_DISTANCE: Maximum horizontal distance from the player at which a monster spawns.
@@ -34,6 +39,11 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.DoubleValue SPOT_RADIUS;
     public static final ModConfigSpec.IntValue MIN_CATCHES;
     public static final ModConfigSpec.IntValue MAX_CATCHES;
+
+    public static final ModConfigSpec.DoubleValue MADNESS_RISE_PER_SECOND;
+    public static final ModConfigSpec.DoubleValue MADNESS_DAY_FALL_PER_SECOND;
+    public static final ModConfigSpec.DoubleValue MADNESS_LAND_FALL_PER_SECOND;
+    public static final ModConfigSpec.DoubleValue MONSTER_MADNESS_THRESHOLD;
 
     public static final ModConfigSpec.BooleanValue MONSTERS_ENABLED;
     public static final ModConfigSpec.DoubleValue MONSTER_SPAWN_CHANCE;
@@ -70,13 +80,29 @@ public final class StarDredgerConfig {
                 .defineInRange("maxCatches", 5, 1, 64);
         BUILDER.pop();
 
+        BUILDER.push("madness");
+        MADNESS_RISE_PER_SECOND = BUILDER
+                .comment("Madness gained per second while at sea at night (madness ranges from 0 to 100).")
+                .defineInRange("risePerSecond", 0.25, 0.0, 100.0);
+        MADNESS_DAY_FALL_PER_SECOND = BUILDER
+                .comment("Madness lost per second while at sea during the day.")
+                .defineInRange("dayFallPerSecond", 0.5, 0.0, 100.0);
+        MADNESS_LAND_FALL_PER_SECOND = BUILDER
+                .comment("Madness lost per second while on land.")
+                .defineInRange("landFallPerSecond", 2.0, 0.0, 100.0);
+        MONSTER_MADNESS_THRESHOLD = BUILDER
+                .comment("Madness from which sea monsters start hunting the player.")
+                .defineInRange("monsterThreshold", 50.0, 0.0, 100.0);
+        BUILDER.pop();
+
         BUILDER.push("sea_monsters");
         MONSTERS_ENABLED = BUILDER
-                .comment("Whether sea monsters spawn at night near players on ships.")
+                .comment("Whether sea monsters spawn near maddened players on ships.")
                 .define("enabled", true);
         MONSTER_SPAWN_CHANCE = BUILDER
-                .comment("Chance per check (every 10 seconds) that a monster spawns near a player on a ship at night.")
-                .defineInRange("spawnChance", 0.15, 0.0, 1.0);
+                .comment("Chance per check (every 10 seconds) that a monster spawns near a player on a ship at full madness.",
+                        "Scales down linearly to zero at the madness threshold.")
+                .defineInRange("spawnChance", 0.3, 0.0, 1.0);
         MONSTERS_PER_PLAYER = BUILDER
                 .comment("Maximum sea monsters near each player.")
                 .defineInRange("maxPerPlayer", 1, 0, 8);

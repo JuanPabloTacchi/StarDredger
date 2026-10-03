@@ -21,6 +21,7 @@ public final class ModNetworking {
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
         registrar.playToClient(FishingSpotsPayload.TYPE, FishingSpotsPayload.STREAM_CODEC, FishingSpotsPayload::handle);
+        registrar.playToClient(MadnessPayload.TYPE, MadnessPayload.STREAM_CODEC, MadnessPayload::handle);
         registrar.playToServer(ShipFishPayload.TYPE, ShipFishPayload.STREAM_CODEC, ShipFishPayload::handle);
     }
 }

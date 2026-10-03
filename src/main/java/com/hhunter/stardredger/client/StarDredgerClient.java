@@ -32,12 +32,17 @@ public class StarDredgerClient {
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
         modEventBus.addListener(ModKeyMappings::onRegisterKeyMappings);
+        modEventBus.addListener(MadnessOverlay::onRegisterGuiLayers);
         // Placeholder look: the sea monster reuses the Elder Guardian's model and texture.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), ElderGuardianRenderer::new));
 
         NeoForge.EVENT_BUS.addListener(ModKeyMappings::onClientTick);
         NeoForge.EVENT_BUS.addListener(FishingSpotRenderer::onClientTick);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientFishingSpots.clear());
+        NeoForge.EVENT_BUS.addListener(MadnessSounds::onClientTick);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            ClientFishingSpots.clear();
+            ClientMadness.set(0.0F);
+        });
     }
 }

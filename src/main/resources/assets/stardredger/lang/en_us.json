@@ -6,6 +6,9 @@
   "key.categories.stardredger": "StarDredger",
   "key.stardredger.ship_fish": "Fish from Ship",
 
+  "command.stardredger.madness.get": "%s has %s madness",
+  "command.stardredger.madness.set": "Set madness of %s to %s",
+
   "message.stardredger.station.rod_stored": "Rod stored in the fishing station",
   "message.stardredger.station.no_rod": "The fishing station has no rod",
   "message.stardredger.station.no_spot": "The fishing station is not over a fishing spot",
@@ -24,6 +27,13 @@
   "stardredger.configuration.spotRadius": "Spot Radius",
   "stardredger.configuration.minCatches": "Min Catches per Spot",
   "stardredger.configuration.maxCatches": "Max Catches per Spot",
+  "stardredger.configuration.madness": "Madness",
+  "stardredger.configuration.risePerSecond": "Rise per Second at Sea at Night",
+  "stardredger.configuration.dayFallPerSecond": "Fall per Second at Sea by Day",
+  "stardredger.configuration.landFallPerSecond": "Fall per Second on Land",
+  "stardredger.configuration.monsterThreshold": "Monster Threshold",
+  "stardredger.configuration.showMeter": "Show Madness Meter",
+  "stardredger.configuration.vignetteStrength": "Madness Vignette Strength",
   "stardredger.configuration.sea_monsters": "Sea Monsters",
   "stardredger.configuration.enabled": "Enabled",
   "stardredger.configuration.spawnChance": "Spawn Chance",

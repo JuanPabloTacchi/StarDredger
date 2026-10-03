@@ -1,6 +1,8 @@
 package com.hhunter.stardredger;
 
 import com.hhunter.stardredger.fishing.FishingSpotManager;
+import com.hhunter.stardredger.madness.Madness;
+import com.hhunter.stardredger.madness.MadnessCommand;
 import com.hhunter.stardredger.monster.SeaMonsterSpawner;
 import com.hhunter.stardredger.network.ModNetworking;
 import com.hhunter.stardredger.registry.ModBlockEntityTypes;
@@ -40,6 +42,7 @@ public class StarDredger {
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
+        Madness.ATTACHMENT_TYPES.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, StarDredgerConfig.SPEC);
 
@@ -49,6 +52,8 @@ public class StarDredger {
 
         NeoForge.EVENT_BUS.addListener(FishingSpotManager::onLevelTick);
         NeoForge.EVENT_BUS.addListener(SeaMonsterSpawner::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(Madness::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(MadnessCommand::onRegisterCommands);
     }
 
     /**

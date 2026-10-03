@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.madness.Madness;
 import com.hhunter.stardredger.registry.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * Spawns sea monsters at night in the ocean around players aboard ships.
+ * Spawns sea monsters in the ocean around maddened players aboard ships.
  */
 public final class SeaMonsterSpawner {
     private static final int CHECK_INTERVAL_TICKS = 200;
@@ -34,14 +35,21 @@ public final class SeaMonsterSpawner {
     public static void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (level.getGameTime() % CHECK_INTERVAL_TICKS != 0) return;
-        if (!StarDredgerConfig.MONSTERS_ENABLED.get() || level.isDay()) return;
+        if (!StarDredgerConfig.MONSTERS_ENABLED.get()) return;
 
         for (ServerPlayer player : level.players()) {
-            if (ShipTargets.huntableShipOf(player) == null) continue;
-            if (level.random.nextDouble() >= StarDredgerConfig.MONSTER_SPAWN_CHANCE.get()) continue;
+            if (ShipTargets.huntableShipOf(player) == null || !Madness.attractsMonsters(player)) continue;
+            if (level.random.nextDouble() >= spawnChance(player)) continue;
             if (countMonstersNear(level, player) >= StarDredgerConfig.MONSTERS_PER_PLAYER.get()) continue;
             trySpawnNear(level, player);
         }
+    }
+
+    // Zero at the madness threshold, the configured chance at full madness.
+    private static double spawnChance(ServerPlayer player) {
+        double threshold = StarDredgerConfig.MONSTER_MADNESS_THRESHOLD.get();
+        double progress = threshold >= Madness.MAX ? 1.0 : (Madness.get(player) - threshold) / (Madness.MAX - threshold);
+        return StarDredgerConfig.MONSTER_SPAWN_CHANCE.get() * Math.max(0.0, progress);
     }
 
     private static int countMonstersNear(ServerLevel level, ServerPlayer player) {

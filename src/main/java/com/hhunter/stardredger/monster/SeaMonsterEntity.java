@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.madness.Madness;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -14,10 +15,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Night sea monster that hunts players' ships and rams them.
+ * Sea monster drawn by madness that hunts players' ships and rams them.
  *
  * Placeholder built on the Elder Guardian: it reuses its model and movement but drops its laser,
- * mining fatigue curse and home restriction. Leaves at dawn or when no ship is close anymore.
+ * mining fatigue curse and home restriction. Leaves when no ship is close anymore, or in daylight
+ * once no nearby player is maddened enough to draw it.
  */
 public class SeaMonsterEntity extends ElderGuardian {
     private static final int LEAVE_CHECK_INTERVAL_TICKS = 20;
@@ -60,10 +62,12 @@ public class SeaMonsterEntity extends ElderGuardian {
         if (tickCount % LEAVE_CHECK_INTERVAL_TICKS != 0) return;
 
         double giveUpDistance = StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE.get();
-        if (ShipTargets.closestPlayerOnShip(this, giveUpDistance) == null) ticksWithoutPrey += LEAVE_CHECK_INTERVAL_TICKS;
+        Player prey = ShipTargets.closestPlayerOnShip(this, giveUpDistance);
+        if (prey == null) ticksWithoutPrey += LEAVE_CHECK_INTERVAL_TICKS;
         else ticksWithoutPrey = 0;
 
-        if (level().isDay() || ticksWithoutPrey >= TICKS_WITHOUT_PREY_BEFORE_LEAVING) leave();
+        boolean calmedByDaylight = level().isDay() && (prey == null || !Madness.attractsMonsters(prey));
+        if (calmedByDaylight || ticksWithoutPrey >= TICKS_WITHOUT_PREY_BEFORE_LEAVING) leave();
     }
 
     // Sinks into the depths: a burst of bubbles, then the monster is gone.
