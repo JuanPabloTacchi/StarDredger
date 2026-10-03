@@ -13,6 +13,7 @@ import com.hhunter.stardredger.monster.TentacleSpawner;
 import com.hhunter.stardredger.network.ModNetworking;
 import com.hhunter.stardredger.registry.ModBlockEntityTypes;
 import com.hhunter.stardredger.registry.ModBlocks;
+import com.hhunter.stardredger.registry.ModCreativeTabs;
 import com.hhunter.stardredger.registry.ModEntityTypes;
 import com.hhunter.stardredger.registry.ModFishRestrictions;
 import com.hhunter.stardredger.registry.ModItems;
@@ -49,6 +50,7 @@ public class StarDredger {
     public StarDredger(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         ModParticles.PARTICLE_TYPES.register(modEventBus);

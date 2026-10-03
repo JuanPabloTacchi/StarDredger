@@ -75,27 +75,13 @@ public final class ModItems {
     }
 
     /**
-     * Adds the mod's items to the vanilla creative tabs.
+     * Adds the mod's spawn eggs to the vanilla spawn egg tab; everything else lives in the mod's own tab.
      *
      * Args:
      *     event: Creative tab contents event.
      */
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(FISHING_STATION);
-            event.accept(ABYSSAL_SHRINE);
-            event.accept(SURGE_ENGINE);
-            event.accept(WARDING_LANTERN);
-        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            event.accept(REINFORCED_PLANKS);
-            event.accept(ABYSSAL_HULL_PLATING);
-        } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            event.accept(CALMING_TEA);
-            event.accept(THREE_EYED_COD);
-            event.accept(HOLLOW_SALMON);
-            event.accept(WEEPING_ANGELFISH);
-            event.accept(GRINNING_PUFFERFISH);
-        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(SEA_MONSTER_SPAWN_EGG);
             event.accept(GHOST_SHIP_SPAWN_EGG);
             event.accept(LEVIATHAN_SPAWN_EGG);
