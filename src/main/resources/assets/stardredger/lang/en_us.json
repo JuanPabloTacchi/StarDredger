@@ -3,20 +3,24 @@
   "entity.stardredger.sea_monster": "Sea Monster",
   "entity.stardredger.phantom_rock": "Phantom Rock",
   "item.stardredger.sea_monster_spawn_egg": "Sea Monster Spawn Egg",
-
+  "item.stardredger.three_eyed_cod": "Three-Eyed Cod",
+  "item.stardredger.hollow_salmon": "Hollow Salmon",
+  "item.stardredger.weeping_angelfish": "Weeping Angelfish",
+  "item.stardredger.grinning_pufferfish": "Grinning Pufferfish",
+  "tag.item.stardredger.aberrant_fishes": "Aberrant Fishes",
   "key.categories.stardredger": "StarDredger",
   "key.stardredger.ship_fish": "Fish from Ship",
-
   "command.stardredger.madness.get": "%s has %s madness",
   "command.stardredger.madness.set": "Set madness of %s to %s",
-
+  "gui.stardredger.guide.madness": "Madness: ",
+  "gui.stardredger.guide.madness.any": "likelier when maddened",
+  "gui.stardredger.guide.madness.min": "%s or more, likelier when higher",
   "message.stardredger.station.rod_stored": "Rod stored in the fishing station",
   "message.stardredger.station.no_rod": "The fishing station has no rod",
   "message.stardredger.station.no_spot": "The fishing station is not over a fishing spot",
   "message.stardredger.station.already_fishing": "You are already fishing",
   "message.stardredger.station.not_on_ship": "You are not on a ship",
   "message.stardredger.station.none_on_ship": "There is no fishing station with a rod on this ship",
-
   "stardredger.configuration.title": "StarDredger Configs",
   "stardredger.configuration.section.stardredger.server.toml": "StarDredger Server Configs",
   "stardredger.configuration.section.stardredger.server.toml.title": "StarDredger Server Configs",

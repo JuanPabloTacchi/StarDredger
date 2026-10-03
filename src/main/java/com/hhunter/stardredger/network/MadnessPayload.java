@@ -2,6 +2,7 @@ package com.hhunter.stardredger.network;
 
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.client.ClientMadness;
+import com.hhunter.stardredger.madness.Madness;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -30,12 +31,16 @@ public record MadnessPayload(float madness) implements CustomPacketPayload {
     }
 
     /**
-     * Stores the received madness on the client.
+     * Stores the received madness on the client, also on the local player so shared code
+     * (such as Starcatcher's fishing guide) reads the same value as the server.
      *
      * Args:
      *     context: Network context of the received payload.
      */
     public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> ClientMadness.set(madness));
+        context.enqueueWork(() -> {
+            ClientMadness.set(madness);
+            context.player().setData(Madness.MADNESS, madness);
+        });
     }
 }

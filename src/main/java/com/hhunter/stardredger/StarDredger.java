@@ -9,6 +9,7 @@ import com.hhunter.stardredger.network.ModNetworking;
 import com.hhunter.stardredger.registry.ModBlockEntityTypes;
 import com.hhunter.stardredger.registry.ModBlocks;
 import com.hhunter.stardredger.registry.ModEntityTypes;
+import com.hhunter.stardredger.registry.ModFishRestrictions;
 import com.hhunter.stardredger.registry.ModItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -44,6 +45,7 @@ public class StarDredger {
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         Madness.ATTACHMENT_TYPES.register(modEventBus);
+        ModFishRestrictions.FISH_RESTRICTIONS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, StarDredgerConfig.SPEC);
 
