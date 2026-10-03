@@ -99,6 +99,8 @@
   "stardredger.configuration.chance": "Ambush Chance",
   "stardredger.configuration.blocksPerSlam": "Blocks Broken per Slam",
   "stardredger.configuration.grip": "Grip Strength",
+  "stardredger.configuration.strikeThreshold": "Single Strike Threshold",
+  "stardredger.configuration.strikeChance": "Single Strike Chance",
   "stardredger.configuration.section.stardredger.client.toml": "StarDredger Client Configs",
   "stardredger.configuration.section.stardredger.client.toml.title": "StarDredger Client Configs",
   "stardredger.configuration.particleScale": "Spot Particle Size",

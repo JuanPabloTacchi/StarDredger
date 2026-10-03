@@ -41,8 +41,6 @@ public class TentacleEntity extends Entity implements Banishable {
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(TentacleEntity.class, EntityDataSerializers.INT);
 
     private static final int RISE_TICKS = 40;
-    private static final int MIN_SWAY_TICKS = 60;
-    private static final int MAX_SWAY_TICKS = 120;
     private static final int SLAM_TICKS = 15;
     private static final int SINK_TICKS = 40;
     private static final int HITS_TO_REPEL = 3;
@@ -52,7 +50,7 @@ public class TentacleEntity extends Entity implements Banishable {
 
     private UUID target;
     private int phaseTicks;
-    private int swayTicks = MAX_SWAY_TICKS;
+    private int swayTicks;
     private int hitsTaken;
 
     // Client-side bookkeeping to time the animation of the current phase.
@@ -79,14 +77,15 @@ public class TentacleEntity extends Entity implements Banishable {
      *     target: Player whose ship is ambushed.
      *     pos: Base of the tentacle, at the water surface.
      *     facing: Point the tentacle leans towards and slams onto.
+     *     swayTicks: Ticks it sways, gripping the ship, before it slams.
      *
      * Returns:
      *     The tentacle, not yet added to the level.
      */
-    public static TentacleEntity create(ServerLevel level, ServerPlayer target, Vec3 pos, Vec3 facing) {
+    public static TentacleEntity create(ServerLevel level, ServerPlayer target, Vec3 pos, Vec3 facing, int swayTicks) {
         TentacleEntity tentacle = new TentacleEntity(ModEntityTypes.TENTACLE.get(), level);
         tentacle.target = target.getUUID();
-        tentacle.swayTicks = Mth.randomBetweenInclusive(level.random, MIN_SWAY_TICKS, MAX_SWAY_TICKS);
+        tentacle.swayTicks = swayTicks;
         float yaw = (float) (Mth.atan2(facing.z - pos.z, facing.x - pos.x) * Mth.RAD_TO_DEG) - 90.0F;
         tentacle.moveTo(pos.x, pos.y, pos.z, yaw, 0.0F);
         return tentacle;

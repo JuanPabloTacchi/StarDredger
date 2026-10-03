@@ -43,6 +43,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     TENTACLE_CHANCE: Chance per check of a tentacle ambush at full madness.
  *     TENTACLE_BLOCKS_PER_SLAM: Maximum ship blocks broken by each tentacle slam.
  *     TENTACLE_GRIP: Fraction of the ship's speed each nearby tentacle takes away every tick.
+ *     TENTACLE_STRIKE_THRESHOLD: Madness from which single tentacles strike the ship again and again.
+ *     TENTACLE_STRIKE_CHANCE: Chance per check of a single tentacle strike at full madness.
  *     SURGE_SPEED: Speed in blocks per second a surge engine pushes its ship up to.
  *     SURGE_DURATION: Ticks a surge lasts.
  *     SURGE_COOLDOWN: Ticks before a surge engine can be used again.
@@ -94,6 +96,8 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.DoubleValue TENTACLE_CHANCE;
     public static final ModConfigSpec.IntValue TENTACLE_BLOCKS_PER_SLAM;
     public static final ModConfigSpec.DoubleValue TENTACLE_GRIP;
+    public static final ModConfigSpec.DoubleValue TENTACLE_STRIKE_THRESHOLD;
+    public static final ModConfigSpec.DoubleValue TENTACLE_STRIKE_CHANCE;
 
     public static final ModConfigSpec.DoubleValue SURGE_SPEED;
     public static final ModConfigSpec.IntValue SURGE_DURATION;
@@ -227,6 +231,12 @@ public final class StarDredgerConfig {
         TENTACLE_GRIP = BUILDER
                 .comment("Fraction of the ship's speed each nearby tentacle takes away every tick.")
                 .defineInRange("grip", 0.04, 0.0, 1.0);
+        TENTACLE_STRIKE_THRESHOLD = BUILDER
+                .comment("Madness from which single tentacles strike the ship again and again, on top of ambushes.")
+                .defineInRange("strikeThreshold", 90.0, 0.0, 100.0);
+        TENTACLE_STRIKE_CHANCE = BUILDER
+                .comment("Chance per check (every 10 seconds) of a single tentacle strike at full madness; scales down to zero at the threshold.")
+                .defineInRange("strikeChance", 0.35, 0.0, 1.0);
         BUILDER.pop();
 
         BUILDER.push("powers");

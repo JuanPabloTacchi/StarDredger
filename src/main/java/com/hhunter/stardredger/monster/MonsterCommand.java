@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * "/stardredger ambush|leviathan" commands to trigger rare sea events on demand, for admins and testing.
+ * "/stardredger ambush|strike|leviathan" commands to trigger rare sea events on demand, for admins and testing.
  */
 public final class MonsterCommand {
     private static final int PERMISSION_LEVEL = 2;
@@ -32,6 +32,9 @@ public final class MonsterCommand {
                 .then(Commands.literal("ambush")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(MonsterCommand::ambush)))
+                .then(Commands.literal("strike")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(MonsterCommand::strike)))
                 .then(Commands.literal("leviathan")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(context -> leviathan(context, false))
@@ -47,6 +50,18 @@ public final class MonsterCommand {
             return 0;
         }
         int raised = TentacleSpawner.ambush(player.serverLevel(), player, ship);
+        context.getSource().sendSuccess(() -> Component.translatable("command.stardredger.ambush", raised, player.getDisplayName()), true);
+        return raised;
+    }
+
+    private static int strike(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        SubLevel ship = ShipTargets.huntableShipOf(player);
+        if (ship == null) {
+            context.getSource().sendFailure(Component.translatable("command.stardredger.not_on_ship", player.getDisplayName()));
+            return 0;
+        }
+        int raised = TentacleSpawner.strike(player.serverLevel(), player, ship) ? 1 : 0;
         context.getSource().sendSuccess(() -> Component.translatable("command.stardredger.ambush", raised, player.getDisplayName()), true);
         return raised;
     }
