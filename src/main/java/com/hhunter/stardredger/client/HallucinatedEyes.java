@@ -22,18 +22,21 @@ import java.util.List;
  * Client-only: nobody else sees them.
  */
 public final class HallucinatedEyes {
-    private static final int MAX_EYES = 3;
-    private static final int LIFETIME_TICKS = 240;
+    // Pairs of eyes at once, from the threshold up to full madness: a few at first, a ring of them at the end.
+    private static final int MIN_EYES = 3;
+    private static final int MAX_EYES = 30;
+    private static final int MIN_LIFETIME_TICKS = 160;
+    private static final int MAX_LIFETIME_TICKS = 400;
     private static final int TICKS_BETWEEN_GLOWS = 3;
-    private static final double MIN_DISTANCE = 16.0;
-    private static final double MAX_DISTANCE = 32.0;
-    private static final double CLOSE_DISTANCE = 10.0;
+    private static final double MIN_DISTANCE = 8.0;
+    private static final double MAX_DISTANCE = 30.0;
+    private static final double CLOSE_DISTANCE = 6.0;
     // Cosine of the angle within which the player counts as staring at the eyes.
     private static final double STARE_COSINE = 0.985;
     private static final double EYE_SPACING = 0.22;
-    // Chance per tick of a new pair, from the threshold up to full madness.
-    private static final float MIN_CHANCE = 1.0F / 400.0F;
-    private static final float MAX_CHANCE = 1.0F / 80.0F;
+    // Chance per tick of a new pair while below the cap, from the threshold up to full madness.
+    private static final float MIN_CHANCE = 1.0F / 100.0F;
+    private static final float MAX_CHANCE = 1.0F / 4.0F;
     private static final DustParticleOptions EYE_GLOW = new DustParticleOptions(new Vector3f(1.0F, 0.15F, 0.1F), 0.9F);
 
     private static final List<Eyes> EYES = new ArrayList<>();
@@ -79,9 +82,11 @@ public final class HallucinatedEyes {
         if (time % TICKS_BETWEEN_GLOWS == 0) EYES.forEach(eyes -> glow(level, player, eyes.pos()));
 
         float progress = threshold >= 100.0F ? 1.0F : (madness - threshold) / (100.0F - threshold);
-        if (EYES.size() < MAX_EYES && level.random.nextFloat() < Mth.lerp(progress, MIN_CHANCE, MAX_CHANCE)) {
+        int maxEyes = Math.round(Mth.lerp(progress, MIN_EYES, MAX_EYES));
+        if (EYES.size() < maxEyes && level.random.nextFloat() < Mth.lerp(progress, MIN_CHANCE, MAX_CHANCE)) {
             Vec3 pos = pickWaterSurface(level, player, level.random);
-            if (pos != null) EYES.add(new Eyes(pos, time + LIFETIME_TICKS));
+            int lifetime = Mth.randomBetweenInclusive(level.random, MIN_LIFETIME_TICKS, MAX_LIFETIME_TICKS);
+            if (pos != null) EYES.add(new Eyes(pos, time + lifetime));
         }
     }
 

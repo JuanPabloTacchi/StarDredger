@@ -44,6 +44,8 @@ public class StarDredgerClient {
         NeoForge.EVENT_BUS.addListener(MadnessSounds::onClientTick);
         NeoForge.EVENT_BUS.addListener(HallucinatedEyes::onClientTick);
         NeoForge.EVENT_BUS.addListener(PhantomMonsters::onClientTick);
+        NeoForge.EVENT_BUS.addListener(MadnessFog::onRenderFog);
+        NeoForge.EVENT_BUS.addListener(MadnessFog::onComputeFogColor);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
             ClientFishingSpots.clear();
             ClientMadness.set(0.0F);

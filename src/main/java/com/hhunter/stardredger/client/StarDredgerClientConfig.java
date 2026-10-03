@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     SPOT_RENDER_DISTANCE: Horizontal distance up to which spots are drawn.
  *     SHOW_MADNESS_METER: Whether the madness meter is drawn on the HUD.
  *     MADNESS_VIGNETTE_STRENGTH: Strength multiplier of the madness screen vignette.
+ *     MADNESS_FOG: Whether high madness thickens the fog at night.
  */
 public final class StarDredgerClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -21,6 +22,7 @@ public final class StarDredgerClientConfig {
     public static final ModConfigSpec.IntValue SPOT_RENDER_DISTANCE;
     public static final ModConfigSpec.BooleanValue SHOW_MADNESS_METER;
     public static final ModConfigSpec.DoubleValue MADNESS_VIGNETTE_STRENGTH;
+    public static final ModConfigSpec.BooleanValue MADNESS_FOG;
 
     static {
         BUILDER.push("fishing_spots");
@@ -42,6 +44,9 @@ public final class StarDredgerClientConfig {
         MADNESS_VIGNETTE_STRENGTH = BUILDER
                 .comment("Strength multiplier of the madness screen vignette; 0 disables it.")
                 .defineInRange("vignetteStrength", 1.0, 0.0, 2.0);
+        MADNESS_FOG = BUILDER
+                .comment("Whether high madness thickens the fog at night.")
+                .define("fog", true);
         BUILDER.pop();
     }
 

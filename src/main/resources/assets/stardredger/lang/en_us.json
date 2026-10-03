@@ -35,6 +35,7 @@
   "stardredger.configuration.monsterThreshold": "Monster Threshold",
   "stardredger.configuration.showMeter": "Show Madness Meter",
   "stardredger.configuration.vignetteStrength": "Madness Vignette Strength",
+  "stardredger.configuration.fog": "Madness Night Fog",
   "stardredger.configuration.hallucinations": "Hallucinations",
   "stardredger.configuration.eyesThreshold": "Eyes Threshold",
   "stardredger.configuration.rocksThreshold": "Phantom Rocks Threshold",

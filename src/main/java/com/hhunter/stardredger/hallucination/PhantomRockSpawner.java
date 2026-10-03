@@ -19,17 +19,22 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.joml.Vector3d;
 
 /**
- * Raises phantom rocks in the path of maddened players' moving ships.
+ * Raises phantom rocks in the path of maddened players' moving ships, always out of the player's
+ * sight, so that by the time they look the rock seems to have always been there.
  */
 public final class PhantomRockSpawner {
-    private static final int CHECK_INTERVAL_TICKS = 100;
+    private static final int CHECK_INTERVAL_TICKS = 20;
+    // The configured chance is per 5 seconds; checks run every second.
+    private static final int CHECKS_PER_CHANCE_PERIOD = 5;
     private static final double MIN_SHIP_SPEED = 1.5;
-    private static final double MIN_AHEAD_DISTANCE = 12.0;
-    private static final double MAX_AHEAD_DISTANCE = 20.0;
+    private static final double MIN_AHEAD_DISTANCE = 10.0;
+    private static final double MAX_AHEAD_DISTANCE = 16.0;
     private static final double MAX_SIDE_OFFSET = 3.0;
     private static final double ROCK_SEARCH_RANGE = 128.0;
-    // Rocks sit half sunk, their base below the water surface.
-    private static final double SINK_DEPTH = 0.8;
+    // The rock rises from below the surface, as if from the sea floor.
+    private static final double SINK_DEPTH = 2.0;
+    // Cosine of the horizontal angle from the look direction beyond which a point is out of sight.
+    private static final double OUT_OF_SIGHT_COSINE = 0.5;
 
     private PhantomRockSpawner() {
     }
@@ -52,7 +57,8 @@ public final class PhantomRockSpawner {
             if (ship == null) continue;
 
             double progress = threshold >= Madness.MAX ? 1.0 : (madness - threshold) / (Madness.MAX - threshold);
-            if (level.random.nextDouble() >= StarDredgerConfig.ROCK_SPAWN_CHANCE.get() * progress) continue;
+            double chance = StarDredgerConfig.ROCK_SPAWN_CHANCE.get() * progress / CHECKS_PER_CHANCE_PERIOD;
+            if (level.random.nextDouble() >= chance) continue;
             if (countRocksOf(level, player) >= StarDredgerConfig.ROCKS_PER_PLAYER.get()) continue;
             trySpawnAhead(level, player, ship);
         }
@@ -80,6 +86,8 @@ public final class PhantomRockSpawner {
         double x = center.x + velocity.x * ahead - velocity.z * side;
         double z = center.z + velocity.z * ahead + velocity.x * side;
 
+        if (isInSight(player, x, z)) return;
+
         int blockX = Mth.floor(x);
         int blockZ = Mth.floor(z);
         if (!level.hasChunkAt(new BlockPos(blockX, 0, blockZ))) return;
@@ -90,5 +98,14 @@ public final class PhantomRockSpawner {
         PhantomRockEntity rock = PhantomRockEntity.create(level, player, new Vec3(x, surface.getY() + 1 - SINK_DEPTH, z));
         if (bounds.intersects(rock.getBoundingBox())) return;
         level.addFreshEntity(rock);
+    }
+
+    // Compares horizontal directions only: looking up or down does not hide the sea ahead.
+    private static boolean isInSight(ServerPlayer player, double x, double z) {
+        Vec3 look = player.getLookAngle();
+        Vec3 lookFlat = new Vec3(look.x, 0, look.z);
+        Vec3 toPoint = new Vec3(x - player.getX(), 0, z - player.getZ());
+        if (lookFlat.lengthSqr() < 1.0E-6 || toPoint.lengthSqr() < 1.0E-6) return true;
+        return lookFlat.normalize().dot(toPoint.normalize()) > OUT_OF_SIGHT_COSINE;
     }
 }

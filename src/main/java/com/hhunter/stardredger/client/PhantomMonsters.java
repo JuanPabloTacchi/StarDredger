@@ -29,14 +29,17 @@ public final class PhantomMonsters {
     private static final double VANISH_DISTANCE = 8.0;
     private static final double SWIM_SPEED = 0.3;
     private static final double SWIM_DEPTH = 1.5;
-    // Chance per tick of a phantom, from the threshold up to full madness.
-    private static final float MIN_CHANCE = 1.0F / 1200.0F;
-    private static final float MAX_CHANCE = 1.0F / 400.0F;
+    // Chance per tick of a phantom, from the threshold (one every ~5 min) up to full madness (~2 min).
+    private static final float MIN_CHANCE = 1.0F / 6000.0F;
+    private static final float MAX_CHANCE = 1.0F / 2400.0F;
+    // Quiet time after a phantom vanishes, so they never come in a row.
+    private static final int COOLDOWN_TICKS = 2400;
 
     // Negative ids never collide with entities sent by the server.
     private static int nextId = -1_000_000;
     private static SeaMonsterEntity phantom;
     private static long expiresAt;
+    private static long cooldownUntil;
 
     private PhantomMonsters() {
     }
@@ -74,7 +77,7 @@ public final class PhantomMonsters {
             return;
         }
 
-        if (madness < threshold) return;
+        if (madness < threshold || level.getGameTime() < cooldownUntil) return;
         float progress = threshold >= 100.0F ? 1.0F : (madness - threshold) / (100.0F - threshold);
         if (level.random.nextFloat() < Mth.lerp(progress, MIN_CHANCE, MAX_CHANCE)) spawn(level, player, level.random);
     }
@@ -125,5 +128,6 @@ public final class PhantomMonsters {
         level.playLocalSound(pos.x, pos.y, pos.z, SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 0.4F, 0.6F, false);
         level.removeEntity(phantom.getId(), Entity.RemovalReason.DISCARDED);
         phantom = null;
+        cooldownUntil = level.getGameTime() + COOLDOWN_TICKS;
     }
 }

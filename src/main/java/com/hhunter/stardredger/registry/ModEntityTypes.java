@@ -33,7 +33,7 @@ public final class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<PhantomRockEntity>> PHANTOM_ROCK =
             ENTITY_TYPES.register("phantom_rock", () -> EntityType.Builder
                     .<PhantomRockEntity>of(PhantomRockEntity::new, MobCategory.MISC)
-                    .sized(3.0F, 2.5F)
+                    .sized(2.6F, 7.0F)
                     .noSave()
                     .noSummon()
                     .fireImmune()
