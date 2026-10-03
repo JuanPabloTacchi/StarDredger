@@ -21,5 +21,10 @@
   "stardredger.configuration.despawnDistance": "Despawn Distance",
   "stardredger.configuration.spotRadius": "Spot Radius",
   "stardredger.configuration.minCatches": "Min Catches per Spot",
-  "stardredger.configuration.maxCatches": "Max Catches per Spot"
+  "stardredger.configuration.maxCatches": "Max Catches per Spot",
+  "stardredger.configuration.section.stardredger.client.toml": "StarDredger Client Configs",
+  "stardredger.configuration.section.stardredger.client.toml.title": "StarDredger Client Configs",
+  "stardredger.configuration.particleScale": "Spot Particle Size",
+  "stardredger.configuration.particleCount": "Spot Particle Count",
+  "stardredger.configuration.renderDistance": "Spot Render Distance"
 }

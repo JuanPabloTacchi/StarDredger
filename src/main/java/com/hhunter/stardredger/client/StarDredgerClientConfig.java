@@ -1,0 +1,39 @@
+package com.hhunter.stardredger.client;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Client-side configuration of StarDredger, local to each player's game.
+ *
+ * Atributes:
+ *     SPEC: Built config spec, registered as a CLIENT config.
+ *     SPOT_PARTICLE_SCALE: Size multiplier of the fishing spot particles.
+ *     SPOT_PARTICLE_COUNT: Glow particles spawned per spot on each burst.
+ *     SPOT_RENDER_DISTANCE: Horizontal distance up to which spots are drawn.
+ */
+public final class StarDredgerClientConfig {
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+
+    public static final ModConfigSpec.DoubleValue SPOT_PARTICLE_SCALE;
+    public static final ModConfigSpec.IntValue SPOT_PARTICLE_COUNT;
+    public static final ModConfigSpec.IntValue SPOT_RENDER_DISTANCE;
+
+    static {
+        BUILDER.push("fishing_spots");
+        SPOT_PARTICLE_SCALE = BUILDER
+                .comment("Size multiplier of the fishing spot particles.")
+                .defineInRange("particleScale", 2.0, 0.5, 5.0);
+        SPOT_PARTICLE_COUNT = BUILDER
+                .comment("Glow particles spawned per spot on each burst.")
+                .defineInRange("particleCount", 3, 1, 20);
+        SPOT_RENDER_DISTANCE = BUILDER
+                .comment("Horizontal distance up to which fishing spots are drawn.")
+                .defineInRange("renderDistance", 96, 16, 256);
+        BUILDER.pop();
+    }
+
+    public static final ModConfigSpec SPEC = BUILDER.build();
+
+    private StarDredgerClientConfig() {
+    }
+}
