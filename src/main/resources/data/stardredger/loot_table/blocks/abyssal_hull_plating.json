@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "stardredger:abyssal_hull_plating"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "stardredger:abyssal_hull_plating",
+          "properties": {
+            "integrity": "6"
+          }
+        }
+      ]
+    }
+  ]
+}

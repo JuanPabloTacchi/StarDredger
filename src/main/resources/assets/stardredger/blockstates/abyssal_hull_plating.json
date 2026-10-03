@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "integrity=1": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    },
+    "integrity=2": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    },
+    "integrity=3": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    },
+    "integrity=4": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    },
+    "integrity=5": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    },
+    "integrity=6": {
+      "model": "stardredger:block/abyssal_hull_plating"
+    }
+  }
+}

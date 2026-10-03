@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "DRD",
+    "DDD"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:soul_lantern"
+    },
+    "D": {
+      "item": "minecraft:dark_prismarine"
+    },
+    "R": {
+      "item": "minecraft:fishing_rod"
+    }
+  },
+  "result": {
+    "id": "stardredger:abyssal_shrine",
+    "count": 1
+  }
+}

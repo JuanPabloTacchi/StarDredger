@@ -1,5 +1,7 @@
 package com.hhunter.stardredger;
 
+import com.hhunter.stardredger.economy.DeepAnglerRequests;
+import com.hhunter.stardredger.economy.DeepAnglerTrades;
 import com.hhunter.stardredger.fishing.FishingSpotManager;
 import com.hhunter.stardredger.hallucination.PhantomRockSpawner;
 import com.hhunter.stardredger.madness.Madness;
@@ -12,6 +14,7 @@ import com.hhunter.stardredger.registry.ModBlocks;
 import com.hhunter.stardredger.registry.ModEntityTypes;
 import com.hhunter.stardredger.registry.ModFishRestrictions;
 import com.hhunter.stardredger.registry.ModItems;
+import com.hhunter.stardredger.registry.ModVillagers;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -47,6 +50,9 @@ public class StarDredger {
         ModEntityTypes.ENTITY_TYPES.register(modEventBus);
         Madness.ATTACHMENT_TYPES.register(modEventBus);
         ModFishRestrictions.FISH_RESTRICTIONS.register(modEventBus);
+        ModVillagers.POI_TYPES.register(modEventBus);
+        ModVillagers.PROFESSIONS.register(modEventBus);
+        DeepAnglerRequests.ATTACHMENT_TYPES.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, StarDredgerConfig.SPEC);
 
@@ -60,6 +66,8 @@ public class StarDredger {
         NeoForge.EVENT_BUS.addListener(PhantomRockSpawner::onLevelTick);
         NeoForge.EVENT_BUS.addListener(Madness::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(MadnessCommand::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(DeepAnglerTrades::onVillagerTrades);
+        NeoForge.EVENT_BUS.addListener(DeepAnglerRequests::onEntityInteract);
     }
 
     /**

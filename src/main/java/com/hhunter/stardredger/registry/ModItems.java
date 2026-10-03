@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.registry;
 
 import com.hhunter.stardredger.StarDredger;
+import com.hhunter.stardredger.economy.CalmingTeaItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -18,6 +19,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Atributes:
  *     ITEMS: Deferred register of the mod's items.
  *     FISHING_STATION: Block item of the fishing station.
+ *     REINFORCED_PLANKS: Block item of the reinforced planks.
+ *     ABYSSAL_HULL_PLATING: Block item of the abyssal hull plating.
+ *     ABYSSAL_SHRINE: Block item of the abyssal shrine.
+ *     CALMING_TEA: Drink that soothes madness.
  *     THREE_EYED_COD: Aberrant cod, caught at night in the ocean, likelier with madness.
  *     HOLLOW_SALMON: Aberrant salmon, same conditions.
  *     WEEPING_ANGELFISH: Aberrant tropical fish, same conditions.
@@ -30,6 +35,12 @@ public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(StarDredger.MOD_ID);
 
     public static final DeferredItem<BlockItem> FISHING_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.FISHING_STATION);
+    public static final DeferredItem<BlockItem> REINFORCED_PLANKS = ITEMS.registerSimpleBlockItem(ModBlocks.REINFORCED_PLANKS);
+    public static final DeferredItem<BlockItem> ABYSSAL_HULL_PLATING = ITEMS.registerSimpleBlockItem(ModBlocks.ABYSSAL_HULL_PLATING);
+    public static final DeferredItem<BlockItem> ABYSSAL_SHRINE = ITEMS.registerSimpleBlockItem(ModBlocks.ABYSSAL_SHRINE);
+
+    public static final DeferredItem<CalmingTeaItem> CALMING_TEA = ITEMS.register("calming_tea",
+            () -> new CalmingTeaItem(new Item.Properties().stacksTo(16), 35.0F));
 
     // Raw aberrant fish: barely nourishing and nauseating.
     private static final FoodProperties ABERRANT_FISH_FOOD = new FoodProperties.Builder()
@@ -68,7 +79,12 @@ public final class ModItems {
     public static void onBuildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(FISHING_STATION);
+            event.accept(ABYSSAL_SHRINE);
+        } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(REINFORCED_PLANKS);
+            event.accept(ABYSSAL_HULL_PLATING);
         } else if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            event.accept(CALMING_TEA);
             event.accept(THREE_EYED_COD);
             event.accept(HOLLOW_SALMON);
             event.accept(WEEPING_ANGELFISH);
