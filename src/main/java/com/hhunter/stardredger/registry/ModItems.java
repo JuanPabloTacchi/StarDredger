@@ -23,6 +23,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     WEEPING_ANGELFISH: Aberrant tropical fish, same conditions.
  *     GRINNING_PUFFERFISH: Aberrant pufferfish, same conditions.
  *     SEA_MONSTER_SPAWN_EGG: Spawn egg of the sea monster.
+ *     GHOST_SHIP_SPAWN_EGG: Spawn egg of the ghost ship.
  */
 public final class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(StarDredger.MOD_ID);
@@ -43,6 +44,9 @@ public final class ModItems {
 
     public static final DeferredItem<DeferredSpawnEggItem> SEA_MONSTER_SPAWN_EGG = ITEMS.register("sea_monster_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntityTypes.SEA_MONSTER, 0x2B3A4A, 0x7FE0C8, new Item.Properties()));
+
+    public static final DeferredItem<DeferredSpawnEggItem> GHOST_SHIP_SPAWN_EGG = ITEMS.register("ghost_ship_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.GHOST_SHIP, 0x3A3F2E, 0x9EF5E0, new Item.Properties()));
 
     private ModItems() {
     }
@@ -67,6 +71,7 @@ public final class ModItems {
             event.accept(GRINNING_PUFFERFISH);
         } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(SEA_MONSTER_SPAWN_EGG);
+            event.accept(GHOST_SHIP_SPAWN_EGG);
         }
     }
 }

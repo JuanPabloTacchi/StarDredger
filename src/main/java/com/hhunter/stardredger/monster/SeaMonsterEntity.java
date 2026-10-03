@@ -1,7 +1,6 @@
 package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
-import com.hhunter.stardredger.madness.Madness;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -15,17 +14,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /**
- * Sea monster drawn by madness that hunts players' ships and rams them.
+ * Sea monster that hunts players' ships and rams them. Not spawned naturally: kept as the base for
+ * later monsters and available through its spawn egg.
  *
  * Placeholder built on the Elder Guardian: it reuses its model and movement but drops its laser,
- * mining fatigue curse and home restriction. Leaves when no ship is close anymore, or in daylight
- * once no nearby player is maddened enough to draw it.
+ * mining fatigue curse and home restriction.
  */
 public class SeaMonsterEntity extends ElderGuardian {
-    private static final int LEAVE_CHECK_INTERVAL_TICKS = 20;
-    private static final int TICKS_WITHOUT_PREY_BEFORE_LEAVING = 200;
-
-    private int ticksWithoutPrey;
+    private final ShipHunterRetreat retreat = new ShipHunterRetreat();
 
     /**
      * Creates the monster.
@@ -50,7 +46,8 @@ public class SeaMonsterEntity extends ElderGuardian {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(1, new RamShipGoal(this, 1.8));
+        goalSelector.addGoal(1, new RamShipGoal(this, ShipHunterMovement.navigation(this),
+                StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE::get, 1.8));
         goalSelector.addGoal(7, new RandomSwimmingGoal(this, 1.0, 80));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 12.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -59,15 +56,7 @@ public class SeaMonsterEntity extends ElderGuardian {
     @Override
     protected void customServerAiStep() {
         // Skips the Elder Guardian's mining fatigue and home restriction on purpose.
-        if (tickCount % LEAVE_CHECK_INTERVAL_TICKS != 0) return;
-
-        double giveUpDistance = StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE.get();
-        Player prey = ShipTargets.closestPlayerOnShip(this, giveUpDistance);
-        if (prey == null) ticksWithoutPrey += LEAVE_CHECK_INTERVAL_TICKS;
-        else ticksWithoutPrey = 0;
-
-        boolean calmedByDaylight = level().isDay() && (prey == null || !Madness.attractsMonsters(prey));
-        if (calmedByDaylight || ticksWithoutPrey >= TICKS_WITHOUT_PREY_BEFORE_LEAVING) leave();
+        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) leave();
     }
 
     // Sinks into the depths: a burst of bubbles, then the monster is gone.

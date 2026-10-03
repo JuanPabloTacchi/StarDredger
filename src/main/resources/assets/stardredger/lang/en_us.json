@@ -1,8 +1,10 @@
 {
   "block.stardredger.fishing_station": "Fishing Station",
   "entity.stardredger.sea_monster": "Sea Monster",
+  "entity.stardredger.ghost_ship": "Ghost Ship",
   "entity.stardredger.phantom_rock": "Phantom Rock",
   "item.stardredger.sea_monster_spawn_egg": "Sea Monster Spawn Egg",
+  "item.stardredger.ghost_ship_spawn_egg": "Ghost Ship Spawn Egg",
   "item.stardredger.three_eyed_cod": "Three-Eyed Cod",
   "item.stardredger.hollow_salmon": "Hollow Salmon",
   "item.stardredger.weeping_angelfish": "Weeping Angelfish",
@@ -52,6 +54,7 @@
   "stardredger.configuration.spawnChance": "Spawn Chance",
   "stardredger.configuration.maxPerPlayer": "Max per Player",
   "stardredger.configuration.giveUpDistance": "Give Up Distance",
+  "stardredger.configuration.ghostShipEngageRange": "Ghost Ship Engage Range",
   "stardredger.configuration.attackCooldownTicks": "Attack Cooldown (ticks)",
   "stardredger.configuration.blocksPerHit": "Blocks Broken per Hit",
   "stardredger.configuration.dropBrokenBlocks": "Drop Broken Blocks",

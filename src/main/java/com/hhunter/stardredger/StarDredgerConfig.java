@@ -31,6 +31,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     MONSTER_SPAWN_MIN_DISTANCE: Minimum horizontal distance from the player at which a monster spawns.
  *     MONSTER_SPAWN_MAX_DISTANCE: Maximum horizontal distance from the player at which a monster spawns.
  *     MONSTER_GIVE_UP_DISTANCE: A monster leaves when no player on a ship is this close.
+ *     GHOST_SHIP_ENGAGE_RANGE: Distance to a player's ship at which a drifting ghost ship starts the chase.
  *     MONSTER_ATTACK_COOLDOWN: Ticks between two rams of the same monster.
  *     MONSTER_BLOCKS_PER_HIT: Maximum ship blocks broken by each ram.
  *     MONSTER_DROP_BROKEN_BLOCKS: Whether ship blocks broken by monsters drop as items.
@@ -64,6 +65,7 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.IntValue MONSTER_SPAWN_MIN_DISTANCE;
     public static final ModConfigSpec.IntValue MONSTER_SPAWN_MAX_DISTANCE;
     public static final ModConfigSpec.IntValue MONSTER_GIVE_UP_DISTANCE;
+    public static final ModConfigSpec.IntValue GHOST_SHIP_ENGAGE_RANGE;
     public static final ModConfigSpec.IntValue MONSTER_ATTACK_COOLDOWN;
     public static final ModConfigSpec.IntValue MONSTER_BLOCKS_PER_HIT;
     public static final ModConfigSpec.BooleanValue MONSTER_DROP_BROKEN_BLOCKS;
@@ -132,24 +134,27 @@ public final class StarDredgerConfig {
 
         BUILDER.push("sea_monsters");
         MONSTERS_ENABLED = BUILDER
-                .comment("Whether sea monsters spawn near maddened players on ships.")
+                .comment("Whether ghost ships spawn near maddened players on ships.")
                 .define("enabled", true);
         MONSTER_SPAWN_CHANCE = BUILDER
-                .comment("Chance per check (every 10 seconds) that a monster spawns near a player on a ship at full madness.",
+                .comment("Chance per check (every 10 seconds) that a ghost ship spawns near a player on a ship at full madness.",
                         "Scales down linearly to zero at the madness threshold.")
                 .defineInRange("spawnChance", 0.3, 0.0, 1.0);
         MONSTERS_PER_PLAYER = BUILDER
-                .comment("Maximum sea monsters near each player.")
+                .comment("Maximum ghost ships near each player.")
                 .defineInRange("maxPerPlayer", 1, 0, 8);
         MONSTER_SPAWN_MIN_DISTANCE = BUILDER
-                .comment("Minimum horizontal distance from the player at which a monster spawns.")
-                .defineInRange("spawnMinDistance", 24, 8, 128);
+                .comment("Minimum horizontal distance from the player at which a ghost ship spawns.")
+                .defineInRange("spawnMinDistance", 50, 8, 128);
         MONSTER_SPAWN_MAX_DISTANCE = BUILDER
-                .comment("Maximum horizontal distance from the player at which a monster spawns.")
-                .defineInRange("spawnMaxDistance", 40, 8, 128);
+                .comment("Maximum horizontal distance from the player at which a ghost ship spawns.")
+                .defineInRange("spawnMaxDistance", 70, 8, 128);
         MONSTER_GIVE_UP_DISTANCE = BUILDER
                 .comment("A monster leaves when no player on a ship is within this distance.")
                 .defineInRange("giveUpDistance", 80, 16, 256);
+        GHOST_SHIP_ENGAGE_RANGE = BUILDER
+                .comment("A drifting ghost ship starts the chase when a player's ship comes this close.")
+                .defineInRange("ghostShipEngageRange", 32, 4, 128);
         MONSTER_ATTACK_COOLDOWN = BUILDER
                 .comment("Ticks between two rams of the same monster.")
                 .defineInRange("attackCooldownTicks", 60, 10, 1200);

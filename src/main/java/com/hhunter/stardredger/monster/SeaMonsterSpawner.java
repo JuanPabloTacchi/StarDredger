@@ -16,11 +16,13 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * Spawns sea monsters in the ocean around maddened players aboard ships.
+ * Spawns ghost ships on the ocean around maddened players aboard ships, far enough to be seen
+ * drifting in the distance before they notice the player.
  */
 public final class SeaMonsterSpawner {
     private static final int CHECK_INTERVAL_TICKS = 200;
-    private static final int SPAWN_DEPTH = 3;
+    // How deep the ghost ship's hull sits in the water.
+    private static final double DRAFT = 0.3;
     private static final double NEARBY_MONSTER_RANGE = 96.0;
 
     private SeaMonsterSpawner() {
@@ -54,7 +56,7 @@ public final class SeaMonsterSpawner {
 
     private static int countMonstersNear(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(NEARBY_MONSTER_RANGE);
-        return level.getEntitiesOfClass(SeaMonsterEntity.class, area).size();
+        return level.getEntitiesOfClass(GhostShipEntity.class, area).size();
     }
 
     private static void trySpawnNear(ServerLevel level, ServerPlayer player) {
@@ -70,14 +72,12 @@ public final class SeaMonsterSpawner {
 
         // WORLD_SURFACE is the first air block above the top, so the water surface is one below.
         BlockPos surface = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
-        BlockPos spawnPos = surface.below(SPAWN_DEPTH);
-        if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getFluidState(spawnPos).is(FluidTags.WATER)) return;
-        if (!level.getBiome(spawnPos).is(BiomeTags.IS_OCEAN)) return;
+        if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getBiome(surface).is(BiomeTags.IS_OCEAN)) return;
 
-        SeaMonsterEntity monster = ModEntityTypes.SEA_MONSTER.get().create(level);
-        if (monster == null) return;
-        monster.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
-        monster.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
-        level.addFreshEntity(monster);
+        GhostShipEntity ghostShip = ModEntityTypes.GHOST_SHIP.get().create(level);
+        if (ghostShip == null) return;
+        ghostShip.moveTo(x + 0.5, surface.getY() + 1 - DRAFT, z + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        ghostShip.finalizeSpawn(level, level.getCurrentDifficultyAt(surface), MobSpawnType.EVENT, null);
+        level.addFreshEntity(ghostShip);
     }
 }
