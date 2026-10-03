@@ -1,2 +1,25 @@
 {
+  "block.stardredger.fishing_station": "Fishing Station",
+
+  "key.categories.stardredger": "StarDredger",
+  "key.stardredger.ship_fish": "Fish from Ship",
+
+  "message.stardredger.station.rod_stored": "Rod stored in the fishing station",
+  "message.stardredger.station.no_rod": "The fishing station has no rod",
+  "message.stardredger.station.no_spot": "The fishing station is not over a fishing spot",
+  "message.stardredger.station.already_fishing": "You are already fishing",
+  "message.stardredger.station.not_on_ship": "You are not on a ship",
+  "message.stardredger.station.none_on_ship": "There is no fishing station with a rod on this ship",
+
+  "stardredger.configuration.title": "StarDredger Configs",
+  "stardredger.configuration.section.stardredger.server.toml": "StarDredger Server Configs",
+  "stardredger.configuration.section.stardredger.server.toml.title": "StarDredger Server Configs",
+  "stardredger.configuration.fishing_spots": "Fishing Spots",
+  "stardredger.configuration.spotsPerPlayer": "Spots per Player",
+  "stardredger.configuration.spawnMinDistance": "Spawn Min Distance",
+  "stardredger.configuration.spawnMaxDistance": "Spawn Max Distance",
+  "stardredger.configuration.despawnDistance": "Despawn Distance",
+  "stardredger.configuration.spotRadius": "Spot Radius",
+  "stardredger.configuration.minCatches": "Min Catches per Spot",
+  "stardredger.configuration.maxCatches": "Max Catches per Spot"
 }

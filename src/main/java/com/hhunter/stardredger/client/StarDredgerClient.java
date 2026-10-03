@@ -5,6 +5,10 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Client-only entry point of StarDredger; never loaded on a dedicated server.
@@ -13,12 +17,19 @@ import net.neoforged.fml.common.Mod;
 public class StarDredgerClient {
 
     /**
-     * Registers the mod's client-side listeners on the mod event bus.
+     * Registers the mod's client-side listeners and config screen.
      *
      * Args:
      *     modEventBus: Event bus of this mod, provided by NeoForge.
      *     modContainer: Container of this mod, provided by NeoForge.
      */
     public StarDredgerClient(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+        modEventBus.addListener(ModKeyMappings::onRegisterKeyMappings);
+
+        NeoForge.EVENT_BUS.addListener(ModKeyMappings::onClientTick);
+        NeoForge.EVENT_BUS.addListener(FishingSpotRenderer::onClientTick);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientFishingSpots.clear());
     }
 }

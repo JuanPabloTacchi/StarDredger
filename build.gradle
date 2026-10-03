@@ -29,6 +29,28 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "ryanhcode"
+                url = "https://maven.ryanhcode.dev/releases"
+            }
+        }
+        filter {
+            includeGroup "dev.ryanhcode.sable-companion"
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "wdiscute"
+                url = "https://wdiscute.github.io"
+            }
+        }
+        filter {
+            includeGroup "com.wdiscute"
+        }
+    }
 }
 
 base {
@@ -85,6 +107,11 @@ dependencies {
     implementation "maven.modrinth:sable:${sable_version}"
     implementation "maven.modrinth:create-aeronautics:${create_aeronautics_version}"
     implementation "maven.modrinth:starcatcher:${starcatcher_version}"
+
+    // Sable's API types live in the companion jar nested inside Sable, invisible to the compiler otherwise.
+    compileOnly "dev.ryanhcode.sable-companion:sable-companion-common-1.21.1:${sable_companion_version}"
+    // Same for Starcatcher's utility library (MaybeStack and friends), nested inside Starcatcher.
+    compileOnly "com.wdiscute:wdUtils:${wdutils_version}"
 }
 
 // Expands gradle.properties values into the templates (neoforge.mods.toml).
