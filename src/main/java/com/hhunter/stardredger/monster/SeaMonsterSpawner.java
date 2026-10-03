@@ -1,0 +1,75 @@
+package com.hhunter.stardredger.monster;
+
+import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.registry.ModEntityTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+/**
+ * Spawns sea monsters at night in the ocean around players aboard ships.
+ */
+public final class SeaMonsterSpawner {
+    private static final int CHECK_INTERVAL_TICKS = 200;
+    private static final int SPAWN_DEPTH = 3;
+    private static final double NEARBY_MONSTER_RANGE = 96.0;
+
+    private SeaMonsterSpawner() {
+    }
+
+    /**
+     * Runs the periodic spawn check on server levels.
+     *
+     * Args:
+     *     event: Post level tick event.
+     */
+    public static void onLevelTick(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        if (level.getGameTime() % CHECK_INTERVAL_TICKS != 0) return;
+        if (!StarDredgerConfig.MONSTERS_ENABLED.get() || level.isDay()) return;
+
+        for (ServerPlayer player : level.players()) {
+            if (ShipTargets.huntableShipOf(player) == null) continue;
+            if (level.random.nextDouble() >= StarDredgerConfig.MONSTER_SPAWN_CHANCE.get()) continue;
+            if (countMonstersNear(level, player) >= StarDredgerConfig.MONSTERS_PER_PLAYER.get()) continue;
+            trySpawnNear(level, player);
+        }
+    }
+
+    private static int countMonstersNear(ServerLevel level, ServerPlayer player) {
+        AABB area = player.getBoundingBox().inflate(NEARBY_MONSTER_RANGE);
+        return level.getEntitiesOfClass(SeaMonsterEntity.class, area).size();
+    }
+
+    private static void trySpawnNear(ServerLevel level, ServerPlayer player) {
+        RandomSource random = level.random;
+        double minDistance = StarDredgerConfig.MONSTER_SPAWN_MIN_DISTANCE.get();
+        double maxDistance = Math.max(minDistance + 1, StarDredgerConfig.MONSTER_SPAWN_MAX_DISTANCE.get());
+
+        double angle = random.nextDouble() * Math.PI * 2;
+        double distance = Mth.lerp(random.nextDouble(), minDistance, maxDistance);
+        int x = Mth.floor(player.getX() + Math.cos(angle) * distance);
+        int z = Mth.floor(player.getZ() + Math.sin(angle) * distance);
+        if (!level.hasChunkAt(new BlockPos(x, 0, z))) return;
+
+        // WORLD_SURFACE is the first air block above the top, so the water surface is one below.
+        BlockPos surface = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+        BlockPos spawnPos = surface.below(SPAWN_DEPTH);
+        if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getFluidState(spawnPos).is(FluidTags.WATER)) return;
+        if (!level.getBiome(spawnPos).is(BiomeTags.IS_OCEAN)) return;
+
+        SeaMonsterEntity monster = ModEntityTypes.SEA_MONSTER.get().create(level);
+        if (monster == null) return;
+        monster.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        monster.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
+        level.addFreshEntity(monster);
+    }
+}

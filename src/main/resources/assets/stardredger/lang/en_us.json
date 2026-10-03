@@ -1,5 +1,7 @@
 {
   "block.stardredger.fishing_station": "Fishing Station",
+  "entity.stardredger.sea_monster": "Sea Monster",
+  "item.stardredger.sea_monster_spawn_egg": "Sea Monster Spawn Egg",
 
   "key.categories.stardredger": "StarDredger",
   "key.stardredger.ship_fish": "Fish from Ship",
@@ -22,6 +24,14 @@
   "stardredger.configuration.spotRadius": "Spot Radius",
   "stardredger.configuration.minCatches": "Min Catches per Spot",
   "stardredger.configuration.maxCatches": "Max Catches per Spot",
+  "stardredger.configuration.sea_monsters": "Sea Monsters",
+  "stardredger.configuration.enabled": "Enabled",
+  "stardredger.configuration.spawnChance": "Spawn Chance",
+  "stardredger.configuration.maxPerPlayer": "Max per Player",
+  "stardredger.configuration.giveUpDistance": "Give Up Distance",
+  "stardredger.configuration.attackCooldownTicks": "Attack Cooldown (ticks)",
+  "stardredger.configuration.blocksPerHit": "Blocks Broken per Hit",
+  "stardredger.configuration.dropBrokenBlocks": "Drop Broken Blocks",
   "stardredger.configuration.section.stardredger.client.toml": "StarDredger Client Configs",
   "stardredger.configuration.section.stardredger.client.toml.title": "StarDredger Client Configs",
   "stardredger.configuration.particleScale": "Spot Particle Size",

@@ -1,12 +1,15 @@
 package com.hhunter.stardredger.client;
 
 import com.hhunter.stardredger.StarDredger;
+import com.hhunter.stardredger.registry.ModEntityTypes;
+import net.minecraft.client.renderer.entity.ElderGuardianRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -29,6 +32,9 @@ public class StarDredgerClient {
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
         modEventBus.addListener(ModKeyMappings::onRegisterKeyMappings);
+        // Placeholder look: the sea monster reuses the Elder Guardian's model and texture.
+        modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), ElderGuardianRenderer::new));
 
         NeoForge.EVENT_BUS.addListener(ModKeyMappings::onClientTick);
         NeoForge.EVENT_BUS.addListener(FishingSpotRenderer::onClientTick);

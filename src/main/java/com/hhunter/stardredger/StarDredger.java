@@ -1,9 +1,11 @@
 package com.hhunter.stardredger;
 
 import com.hhunter.stardredger.fishing.FishingSpotManager;
+import com.hhunter.stardredger.monster.SeaMonsterSpawner;
 import com.hhunter.stardredger.network.ModNetworking;
 import com.hhunter.stardredger.registry.ModBlockEntityTypes;
 import com.hhunter.stardredger.registry.ModBlocks;
+import com.hhunter.stardredger.registry.ModEntityTypes;
 import com.hhunter.stardredger.registry.ModItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -37,13 +39,16 @@ public class StarDredger {
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
+        ModEntityTypes.ENTITY_TYPES.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.SERVER, StarDredgerConfig.SPEC);
 
         modEventBus.addListener(ModNetworking::onRegisterPayloads);
         modEventBus.addListener(ModItems::onBuildCreativeTabs);
+        modEventBus.addListener(ModEntityTypes::onCreateAttributes);
 
         NeoForge.EVENT_BUS.addListener(FishingSpotManager::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(SeaMonsterSpawner::onLevelTick);
     }
 
     /**
