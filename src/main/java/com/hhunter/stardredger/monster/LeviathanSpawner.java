@@ -51,11 +51,23 @@ public final class LeviathanSpawner {
 
             AABB area = player.getBoundingBox().inflate(ONE_AT_A_TIME_RANGE);
             if (!level.getEntitiesOfClass(LeviathanEntity.class, area).isEmpty()) continue;
-            trySpawnPassingBy(level, player);
+            boolean aggressive = level.random.nextDouble() < StarDredgerConfig.LEVIATHAN_ATTACK_CHANCE.get();
+            trySpawnPassingBy(level, player, aggressive);
         }
     }
 
-    private static void trySpawnPassingBy(ServerLevel level, ServerPlayer player) {
+    /**
+     * Sends a leviathan across the sea in front of a player, if the water there is deep ocean.
+     *
+     * Args:
+     *     level: Level of the player.
+     *     player: Player who sees it pass.
+     *     aggressive: Whether it will turn and charge the player's ship.
+     *
+     * Returns:
+     *     True if a leviathan was spawned.
+     */
+    public static boolean trySpawnPassingBy(ServerLevel level, ServerPlayer player, boolean aggressive) {
         RandomSource random = level.random;
         double angle = random.nextDouble() * Math.PI * 2;
         double distance = Mth.lerp(random.nextDouble(), MIN_DISTANCE, MAX_DISTANCE);
@@ -66,13 +78,12 @@ public final class LeviathanSpawner {
 
         int x = Mth.floor(start.x);
         int z = Mth.floor(start.z);
-        if (!level.hasChunkAt(new BlockPos(x, 0, z))) return;
+        if (!level.hasChunkAt(new BlockPos(x, 0, z))) return false;
         // WORLD_SURFACE is the first air block above the top, so the water surface is one below.
         BlockPos surface = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
-        if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getBiome(surface).is(BiomeTags.IS_DEEP_OCEAN)) return;
+        if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getBiome(surface).is(BiomeTags.IS_DEEP_OCEAN)) return false;
 
-        boolean aggressive = random.nextDouble() < StarDredgerConfig.LEVIATHAN_ATTACK_CHANCE.get();
         Vec3 pos = new Vec3(start.x, surface.getY() + 1 - START_DEPTH, start.z);
-        level.addFreshEntity(LeviathanEntity.create(level, pos, heading, aggressive));
+        return level.addFreshEntity(LeviathanEntity.create(level, pos, heading, aggressive));
     }
 }

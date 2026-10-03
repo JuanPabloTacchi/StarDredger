@@ -39,6 +39,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  *     LEVIATHAN_MADNESS_BONUS: Chance added to LEVIATHAN_SPAWN_CHANCE at full madness.
  *     LEVIATHAN_ATTACK_CHANCE: Chance that a passing leviathan turns and charges the ship.
  *     LEVIATHAN_BLOCKS_PER_HIT: Maximum ship blocks broken by a leviathan's charge.
+ *     TENTACLE_MADNESS_THRESHOLD: Madness from which tentacles ambush the player's ship.
+ *     TENTACLE_CHANCE: Chance per check of a tentacle ambush at full madness.
+ *     TENTACLE_BLOCKS_PER_SLAM: Maximum ship blocks broken by each tentacle slam.
+ *     TENTACLE_GRIP: Fraction of the ship's speed each nearby tentacle takes away every tick.
  *     SURGE_SPEED: Speed in blocks per second a surge engine pushes its ship up to.
  *     SURGE_DURATION: Ticks a surge lasts.
  *     SURGE_COOLDOWN: Ticks before a surge engine can be used again.
@@ -85,6 +89,11 @@ public final class StarDredgerConfig {
     public static final ModConfigSpec.DoubleValue LEVIATHAN_MADNESS_BONUS;
     public static final ModConfigSpec.DoubleValue LEVIATHAN_ATTACK_CHANCE;
     public static final ModConfigSpec.IntValue LEVIATHAN_BLOCKS_PER_HIT;
+
+    public static final ModConfigSpec.DoubleValue TENTACLE_MADNESS_THRESHOLD;
+    public static final ModConfigSpec.DoubleValue TENTACLE_CHANCE;
+    public static final ModConfigSpec.IntValue TENTACLE_BLOCKS_PER_SLAM;
+    public static final ModConfigSpec.DoubleValue TENTACLE_GRIP;
 
     public static final ModConfigSpec.DoubleValue SURGE_SPEED;
     public static final ModConfigSpec.IntValue SURGE_DURATION;
@@ -203,6 +212,21 @@ public final class StarDredgerConfig {
         LEVIATHAN_BLOCKS_PER_HIT = BUILDER
                 .comment("Maximum ship blocks broken by a leviathan's charge.")
                 .defineInRange("blocksPerHit", 60, 0, 500);
+        BUILDER.pop();
+
+        BUILDER.push("tentacles");
+        TENTACLE_MADNESS_THRESHOLD = BUILDER
+                .comment("Madness from which tentacles ambush the player's ship.")
+                .defineInRange("madnessThreshold", 70.0, 0.0, 100.0);
+        TENTACLE_CHANCE = BUILDER
+                .comment("Chance per check (every 20 seconds) of a tentacle ambush at full madness; scales down to zero at the threshold.")
+                .defineInRange("chance", 0.2, 0.0, 1.0);
+        TENTACLE_BLOCKS_PER_SLAM = BUILDER
+                .comment("Maximum ship blocks broken by each tentacle slam.")
+                .defineInRange("blocksPerSlam", 8, 0, 100);
+        TENTACLE_GRIP = BUILDER
+                .comment("Fraction of the ship's speed each nearby tentacle takes away every tick.")
+                .defineInRange("grip", 0.04, 0.0, 1.0);
         BUILDER.pop();
 
         BUILDER.push("powers");

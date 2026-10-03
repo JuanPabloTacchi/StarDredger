@@ -4,6 +4,7 @@ import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.hallucination.PhantomRockEntity;
 import com.hhunter.stardredger.monster.GhostShipEntity;
 import com.hhunter.stardredger.monster.LeviathanEntity;
+import com.hhunter.stardredger.monster.TentacleEntity;
 import com.hhunter.stardredger.monster.SeaMonsterEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -21,6 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     SEA_MONSTER: Monster that rams ships; sized like an Elder Guardian.
  *     GHOST_SHIP: Ghost ship drawn by madness that rams players' ships.
  *     LEVIATHAN: Gigantic creature that passes by in the deep ocean and rarely charges ships.
+ *     TENTACLE: Tentacle that grips and slams a maddened player's ship.
  *     PHANTOM_ROCK: Hallucinated rock only its player sees, which still damages their ship.
  */
 public final class ModEntityTypes {
@@ -51,6 +53,17 @@ public final class ModEntityTypes {
                     .fireImmune()
                     .clientTrackingRange(16)
                     .build(StarDredger.id("leviathan").toString()));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TentacleEntity>> TENTACLE =
+            ENTITY_TYPES.register("tentacle", () -> EntityType.Builder
+                    .<TentacleEntity>of(TentacleEntity::new, MobCategory.MISC)
+                    .sized(1.5F, 8.0F)
+                    .noSave()
+                    .noSummon()
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(StarDredger.id("tentacle").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PhantomRockEntity>> PHANTOM_ROCK =
             ENTITY_TYPES.register("phantom_rock", () -> EntityType.Builder

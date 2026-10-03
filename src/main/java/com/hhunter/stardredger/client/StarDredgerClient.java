@@ -39,6 +39,7 @@ public class StarDredgerClient {
             event.registerEntityRenderer(ModEntityTypes.PHANTOM_ROCK.get(), PhantomRockRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.GHOST_SHIP.get(), GhostShipRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.LEVIATHAN.get(), LeviathanRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.TENTACLE.get(), TentacleRenderer::new);
         });
 
         NeoForge.EVENT_BUS.addListener(ModKeyMappings::onClientTick);
