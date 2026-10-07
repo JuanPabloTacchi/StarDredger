@@ -39,6 +39,106 @@
           "percentile_increase": 2.0
         }
       ]
+    },
+    "stardredger:lumpy_sea_bass": {
+      "base_value": 150,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_herring": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:brood_snapper": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cyclopean_glimmergill": {
+      "base_value": 180,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_herring": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloodskin_tuna": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_cryospine": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:shardback_herring": {
+      "base_value": 320,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:inverted_jelly": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_tuna": {
+      "base_value": 420,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
     }
   }
 }

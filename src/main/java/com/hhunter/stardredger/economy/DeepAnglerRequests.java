@@ -51,7 +51,17 @@ public final class DeepAnglerRequests {
             new Request(ModItems.THREE_EYED_COD, 6, ModItems.REINFORCED_PLANKS, 4),
             new Request(ModItems.HOLLOW_SALMON, 8, ModItems.REINFORCED_PLANKS, 6),
             new Request(ModItems.WEEPING_ANGELFISH, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
-            new Request(ModItems.GRINNING_PUFFERFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
+            new Request(ModItems.GRINNING_PUFFERFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.LUMPY_SEA_BASS, 6, ModItems.REINFORCED_PLANKS, 4),
+            new Request(ModItems.FANGED_HERRING, 6, ModItems.REINFORCED_PLANKS, 4),
+            new Request(ModItems.BROOD_SNAPPER, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.CYCLOPEAN_GLIMMERGILL, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.RIDDLED_HERRING, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.BLOODSKIN_TUNA, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.BARBED_CRYOSPINE, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.SHARDBACK_HERRING, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
+            new Request(ModItems.INVERTED_JELLY, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
+            new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
     );
 
     private DeepAnglerRequests() {

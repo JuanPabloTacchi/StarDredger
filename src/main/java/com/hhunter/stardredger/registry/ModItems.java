@@ -29,6 +29,16 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     HOLLOW_SALMON: Aberrant salmon, same conditions.
  *     WEEPING_ANGELFISH: Aberrant tropical fish, same conditions.
  *     GRINNING_PUFFERFISH: Aberrant pufferfish, same conditions.
+ *     LUMPY_SEA_BASS: Aberrant sea bass from Starcatcher, caught where it lives, at night.
+ *     FANGED_HERRING: Aberrant deepjaw herring from Starcatcher, caught where it lives, at night.
+ *     BROOD_SNAPPER: Aberrant dusktail snapper from Starcatcher, caught where it lives, at night.
+ *     CYCLOPEAN_GLIMMERGILL: Aberrant glimmergill from Starcatcher, caught where it lives, at night.
+ *     RIDDLED_HERRING: Aberrant ironjaw herring from Starcatcher, caught where it lives, at night.
+ *     BLOODSKIN_TUNA: Aberrant redscaled tuna from Starcatcher, caught where it lives, at night.
+ *     BARBED_CRYOSPINE: Aberrant cryospine from Starcatcher, caught where it lives, at night.
+ *     SHARDBACK_HERRING: Aberrant blue herring from Starcatcher, caught where it lives, at night.
+ *     INVERTED_JELLY: Aberrant frostbit jelly from Starcatcher, caught where it lives, at night.
+ *     MANY_EYED_TUNA: Aberrant bigeye tuna from Starcatcher, caught where it lives, at night.
  *     SEA_MONSTER_SPAWN_EGG: Spawn egg of the sea monster.
  *     GHOST_SHIP_SPAWN_EGG: Spawn egg of the ghost ship.
  *     LURE_SHIP_SPAWN_EGG: Spawn egg of the lure ship.
@@ -58,6 +68,16 @@ public final class ModItems {
     public static final DeferredItem<Item> HOLLOW_SALMON = registerAberrantFish("hollow_salmon");
     public static final DeferredItem<Item> WEEPING_ANGELFISH = registerAberrantFish("weeping_angelfish");
     public static final DeferredItem<Item> GRINNING_PUFFERFISH = registerAberrantFish("grinning_pufferfish");
+    public static final DeferredItem<Item> LUMPY_SEA_BASS = registerAberrantFish("lumpy_sea_bass");
+    public static final DeferredItem<Item> FANGED_HERRING = registerAberrantFish("fanged_herring");
+    public static final DeferredItem<Item> BROOD_SNAPPER = registerAberrantFish("brood_snapper");
+    public static final DeferredItem<Item> CYCLOPEAN_GLIMMERGILL = registerAberrantFish("cyclopean_glimmergill");
+    public static final DeferredItem<Item> RIDDLED_HERRING = registerAberrantFish("riddled_herring");
+    public static final DeferredItem<Item> BLOODSKIN_TUNA = registerAberrantFish("bloodskin_tuna");
+    public static final DeferredItem<Item> BARBED_CRYOSPINE = registerAberrantFish("barbed_cryospine");
+    public static final DeferredItem<Item> SHARDBACK_HERRING = registerAberrantFish("shardback_herring");
+    public static final DeferredItem<Item> INVERTED_JELLY = registerAberrantFish("inverted_jelly");
+    public static final DeferredItem<Item> MANY_EYED_TUNA = registerAberrantFish("many_eyed_tuna");
 
     public static final DeferredItem<DeferredSpawnEggItem> SEA_MONSTER_SPAWN_EGG = ITEMS.register("sea_monster_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntityTypes.SEA_MONSTER, 0x2B3A4A, 0x7FE0C8, new Item.Properties()));

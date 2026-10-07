@@ -37,6 +37,16 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.HOLLOW_SALMON);
                         output.accept(ModItems.WEEPING_ANGELFISH);
                         output.accept(ModItems.GRINNING_PUFFERFISH);
+                        output.accept(ModItems.LUMPY_SEA_BASS);
+                        output.accept(ModItems.FANGED_HERRING);
+                        output.accept(ModItems.BROOD_SNAPPER);
+                        output.accept(ModItems.CYCLOPEAN_GLIMMERGILL);
+                        output.accept(ModItems.RIDDLED_HERRING);
+                        output.accept(ModItems.BLOODSKIN_TUNA);
+                        output.accept(ModItems.BARBED_CRYOSPINE);
+                        output.accept(ModItems.SHARDBACK_HERRING);
+                        output.accept(ModItems.INVERTED_JELLY);
+                        output.accept(ModItems.MANY_EYED_TUNA);
                         // Sea threats.
                         output.accept(ModItems.LURE_SHIP_SPAWN_EGG);
                         output.accept(ModItems.GHOST_SHIP_SPAWN_EGG);
