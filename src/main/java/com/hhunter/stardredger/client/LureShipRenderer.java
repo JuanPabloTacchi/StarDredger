@@ -22,9 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * Draws the lure ship: a modern trawler built from blocks, and the abyssal angler it hangs from.
- * The angler waits deep below with its jaw nearly shut; when it hunts it rises under the boat and
- * gapes.
+ * Draws the lure ship: a modern trawler built from blocks, worn like a shell on the back of the
+ * abyssal angler lurking right under its hull. When the angler attacks it rears up, lifting the
+ * boat bow first, and its jaw drops open in front.
  */
 public class LureShipRenderer extends EntityRenderer<LureShipEntity> {
     private static final ResourceLocation ANGLER_TEXTURE = StarDredger.id("textures/entity/angler_ai.png");
@@ -33,10 +33,12 @@ public class LureShipRenderer extends EntityRenderer<LureShipEntity> {
     // The boat sits with its deck just above the water line.
     private static final float HULL_OFFSET_Y = -1.3F;
     private static final float ANGLER_SCALE = 2.5F;
-    // From the angler model's ground to the tip of its lure stalk, in blocks at ANGLER_SCALE.
-    private static final float STALK_REACH = 52.0F / 16.0F * ANGLER_SCALE;
-    private static final float HIDDEN_EXTRA_DEPTH = 3.0F;
-    private static final float REVEAL_RISE = 6.0F;
+    // Bottom of the hull, in ship space: the angler's back presses against it.
+    private static final float HULL_BOTTOM = -2.0F;
+    // From the angler model's ground (y 24) up to its flat back (y -2), in blocks at ANGLER_SCALE.
+    private static final float GROUND_TO_BACK = 26.0F / 16.0F * ANGLER_SCALE;
+    private static final float ATTACK_RISE = 1.5F;
+    private static final float ATTACK_PITCH_DEGREES = 14.0F;
     private static final BlockShip BOAT = buildBoat();
 
     private final BlockRenderDispatcher blockRenderer;
@@ -115,12 +117,15 @@ public class LureShipRenderer extends EntityRenderer<LureShipEntity> {
         poseStack.translate(0.0F, HULL_OFFSET_Y + Mth.sin(time * 0.08F) * BOB_AMPLITUDE, 0.0F);
         // Local +Z becomes the direction the boat sails.
         poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.05F) * (2.0F + eased * 6.0F)));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(time * 0.05F) * (2.0F + eased * 4.0F)));
+        // Attacking, the angler rears up: boat and fish rise together, bow first.
+        poseStack.translate(0.0F, eased * ATTACK_RISE, 0.0F);
+        poseStack.mulPose(Axis.XP.rotationDegrees(-eased * ATTACK_PITCH_DEGREES));
         BOAT.render(poseStack, buffer.getBuffer(Sheets.cutoutBlockSheet()), blockRenderer, 1.0F, 1.0F, 1.0F, 1.0F, packedLight);
 
-        // The angler hangs below with its lure stalk reaching the keel, rising when it reveals itself.
+        // The angler's flat back carries the hull.
         poseStack.pushPose();
-        poseStack.translate(0.0F, -2.0F - STALK_REACH - HIDDEN_EXTRA_DEPTH + eased * REVEAL_RISE, 0.0F);
+        poseStack.translate(0.0F, HULL_BOTTOM - GROUND_TO_BACK, 0.0F);
         // Turn its mouth (model -Z) towards the bow, then into model space.
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
         poseStack.scale(-ANGLER_SCALE, -ANGLER_SCALE, ANGLER_SCALE);
