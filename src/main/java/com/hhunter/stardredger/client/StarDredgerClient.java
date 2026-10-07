@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 @Mod(value = StarDredger.MOD_ID, dist = Dist.CLIENT)
 public class StarDredgerClient {
-    // The leviathan model is about 4.6 blocks long at scale 1, so 6.5 makes it about 30 blocks long.
+    // The leviathan model is about 6.2 blocks long at scale 1, so 6.5 makes it about 40 blocks long.
     private static final float LEVIATHAN_SCALE = 6.5F;
     private static final float SEA_MONSTER_SCALE = 0.9F;
 
