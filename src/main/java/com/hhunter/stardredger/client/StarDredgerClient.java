@@ -1,8 +1,8 @@
 package com.hhunter.stardredger.client;
 
 import com.hhunter.stardredger.StarDredger;
+import com.hhunter.stardredger.client.model.ModModelLayers;
 import com.hhunter.stardredger.registry.ModEntityTypes;
-import net.minecraft.client.renderer.entity.ElderGuardianRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -19,6 +19,9 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 @Mod(value = StarDredger.MOD_ID, dist = Dist.CLIENT)
 public class StarDredgerClient {
+    // The leviathan model is about 4.6 blocks long at scale 1.
+    private static final float LEVIATHAN_SCALE = 3.0F;
+    private static final float SEA_MONSTER_SCALE = 0.9F;
 
     /**
      * Registers the mod's client-side config, listeners and config screen.
@@ -33,13 +36,13 @@ public class StarDredgerClient {
 
         modEventBus.addListener(ModKeyMappings::onRegisterKeyMappings);
         modEventBus.addListener(MadnessOverlay::onRegisterGuiLayers);
+        modEventBus.addListener(ModModelLayers::onRegisterLayers);
         modEventBus.addListener(ModParticleProviders::onRegisterParticleProviders);
-        // Placeholder look: the sea monster reuses the Elder Guardian's model and texture.
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
-            event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), ElderGuardianRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), context -> new AbyssalCreatureRenderer<>(context, SEA_MONSTER_SCALE));
             event.registerEntityRenderer(ModEntityTypes.PHANTOM_ROCK.get(), PhantomRockRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.GHOST_SHIP.get(), GhostShipRenderer::new);
-            event.registerEntityRenderer(ModEntityTypes.LEVIATHAN.get(), LeviathanRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.LEVIATHAN.get(), context -> new AbyssalCreatureRenderer<>(context, LEVIATHAN_SCALE));
             event.registerEntityRenderer(ModEntityTypes.TENTACLE.get(), TentacleRenderer::new);
         });
 
