@@ -29,9 +29,11 @@ public final class ModBlocks {
 
     public static final DeferredBlock<FishingStationBlock> FISHING_STATION = BLOCKS.register("fishing_station",
             () -> new FishingStationBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.WOOD)
-                    .strength(2.5F)
-                    .sound(SoundType.WOOD)));
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0F)
+                    .requiresCorrectToolForDrops()
+                    .noOcclusion()
+                    .sound(SoundType.METAL)));
 
     public static final DeferredBlock<ReinforcedBlock> REINFORCED_PLANKS = BLOCKS.register("reinforced_planks",
             () -> new ReinforcedBlock(BlockBehaviour.Properties.of()

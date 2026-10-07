@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "stardredger:block/fishing_station_ai"
+    },
+    "facing=east": {
+      "model": "stardredger:block/fishing_station_ai",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "stardredger:block/fishing_station_ai",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "stardredger:block/fishing_station_ai",
+      "y": 270
     }
   }
 }
