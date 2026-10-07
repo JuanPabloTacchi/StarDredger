@@ -52,47 +52,49 @@ public class LeviathanModel<T extends LivingEntity> extends HierarchicalModel<T>
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition body_0 = root.addOrReplaceChild("body_0", CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-9F, -8F, 0F, 18F, 16F, 16F)
-                        .texOffs(96, 84).addBox(-1F, -12F, 4F, 2F, 4F, 3F)
-                        .texOffs(106, 84).addBox(-1F, -11F, 10F, 2F, 3F, 3F),
+                        .texOffs(22, 0).addBox(-9F, -8F, 0F, 18F, 16F, 16F)
+                        .texOffs(44, 33).addBox(-1F, -24F, 2F, 2F, 16F, 5F)
+                        .texOffs(0, 0).addBox(-1F, -32F, 7F, 2F, 24F, 9F),
                 PartPose.offset(0F, 12F, -8F));
         PartDefinition head = body_0.addOrReplaceChild("head", CubeListBuilder.create()
-                        .texOffs(0, 32).addBox(-8F, -7F, -14F, 16F, 12F, 14F)
-                        .texOffs(0, 74).addBox(-6F, -9F, -12F, 12F, 2F, 8F)
-                        .texOffs(116, 84).addBox(-8.5F, -5F, -11F, 1F, 3F, 3F)
-                        .texOffs(0, 94).addBox(7.5F, -5F, -11F, 1F, 3F, 3F)
-                        .texOffs(28, 94).addBox(-8.5F, -1F, -6F, 1F, 2F, 2F)
-                        .texOffs(34, 94).addBox(7.5F, -1F, -6F, 1F, 2F, 2F)
-                        .texOffs(40, 94).addBox(-1.5F, -7.5F, -9F, 3F, 1F, 3F),
+                        .texOffs(164, 0).addBox(-8F, -7F, -14F, 16F, 12F, 14F)
+                        .texOffs(0, 55).addBox(-6F, -9F, -12F, 12F, 2F, 8F)
+                        .texOffs(216, 55).addBox(-8.5F, -5F, -11F, 1F, 3F, 3F)
+                        .texOffs(224, 55).addBox(7.5F, -5F, -11F, 1F, 3F, 3F)
+                        .texOffs(232, 55).addBox(-8.5F, -1F, -6F, 1F, 2F, 2F)
+                        .texOffs(238, 55).addBox(7.5F, -1F, -6F, 1F, 2F, 2F)
+                        .texOffs(244, 55).addBox(-1.5F, -7.5F, -9F, 3F, 1F, 3F),
                 PartPose.offset(0F, 0F, 0F));
         PartDefinition jaw = head.addOrReplaceChild("jaw", CubeListBuilder.create()
-                        .texOffs(0, 58).addBox(-7F, 0F, -12F, 14F, 4F, 12F)
-                        .texOffs(84, 58).addBox(-6F, -1F, -11F, 12F, 1F, 10F)
-                        .texOffs(40, 74).addBox(-6F, -2F, -11F, 1F, 1F, 9F)
-                        .texOffs(60, 74).addBox(5F, -2F, -11F, 1F, 1F, 9F)
-                        .texOffs(52, 94).addBox(-5F, -2F, -11F, 10F, 1F, 1F),
+                        .texOffs(76, 33).addBox(-7F, 0F, -12F, 14F, 4F, 12F)
+                        .texOffs(192, 33).addBox(-6F, -1F, -11F, 12F, 1F, 10F)
+                        .texOffs(40, 55).addBox(-6F, -2F, -11F, 1F, 1F, 9F)
+                        .texOffs(60, 55).addBox(5F, -2F, -11F, 1F, 1F, 9F)
+                        .texOffs(0, 65).addBox(-5F, -2F, -11F, 10F, 1F, 1F),
                 PartPose.offset(0F, 5F, -1F));
         PartDefinition fin_left = body_0.addOrReplaceChild("fin_left", CubeListBuilder.create()
-                        .texOffs(80, 74).addBox(0F, -1F, 0F, 12F, 2F, 8F),
+                        .texOffs(80, 55).addBox(0F, -1F, 0F, 12F, 2F, 8F),
                 PartPose.offset(9F, 4F, 4F));
         PartDefinition fin_right = body_0.addOrReplaceChild("fin_right", CubeListBuilder.create()
-                        .texOffs(0, 84).addBox(-12F, -1F, 0F, 12F, 2F, 8F),
+                        .texOffs(120, 55).addBox(-12F, -1F, 0F, 12F, 2F, 8F),
                 PartPose.offset(-9F, 4F, 4F));
         PartDefinition body_1 = body_0.addOrReplaceChild("body_1", CubeListBuilder.create()
-                        .texOffs(68, 0).addBox(-7F, -7F, 0F, 14F, 13F, 14F)
-                        .texOffs(8, 94).addBox(-1F, -10F, 4F, 2F, 3F, 3F),
+                        .texOffs(90, 0).addBox(-7F, -7F, 0F, 14F, 13F, 14F)
+                        .texOffs(146, 0).addBox(-1F, -27F, 0F, 2F, 20F, 7F)
+                        .texOffs(58, 33).addBox(-1F, -21F, 7F, 2F, 14F, 7F),
                 PartPose.offset(0F, 0F, 16F));
         PartDefinition body_2 = body_1.addOrReplaceChild("body_2", CubeListBuilder.create()
-                        .texOffs(60, 32).addBox(-5F, -5F, 0F, 10F, 10F, 12F)
-                        .texOffs(18, 94).addBox(-1F, -7F, 3F, 2F, 2F, 3F),
+                        .texOffs(0, 33).addBox(-5F, -5F, 0F, 10F, 10F, 12F)
+                        .texOffs(128, 33).addBox(-1F, -15F, 0F, 2F, 10F, 6F)
+                        .texOffs(176, 33).addBox(-1F, -11F, 6F, 2F, 6F, 6F),
                 PartPose.offset(0F, 0F, 14F));
         PartDefinition tail = body_2.addOrReplaceChild("tail", CubeListBuilder.create()
-                        .texOffs(52, 58).addBox(-3F, -3F, 0F, 6F, 6F, 10F),
+                        .texOffs(144, 33).addBox(-3F, -3F, 0F, 6F, 6F, 10F),
                 PartPose.offset(0F, 0F, 12F));
         PartDefinition fluke = tail.addOrReplaceChild("fluke", CubeListBuilder.create()
-                        .texOffs(40, 84).addBox(-10F, -1F, 0F, 20F, 2F, 8F),
+                        .texOffs(160, 55).addBox(-10F, -1F, 0F, 20F, 2F, 8F),
                 PartPose.offset(0F, 0F, 10F));
-        return LayerDefinition.create(mesh, 128, 128);
+        return LayerDefinition.create(mesh, 256, 256);
     }
 
     @Override

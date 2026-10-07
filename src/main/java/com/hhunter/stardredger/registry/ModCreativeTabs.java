@@ -38,6 +38,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.WEEPING_ANGELFISH);
                         output.accept(ModItems.GRINNING_PUFFERFISH);
                         // Sea threats.
+                        output.accept(ModItems.LURE_SHIP_SPAWN_EGG);
                         output.accept(ModItems.GHOST_SHIP_SPAWN_EGG);
                         output.accept(ModItems.LEVIATHAN_SPAWN_EGG);
                         output.accept(ModItems.SEA_MONSTER_SPAWN_EGG);

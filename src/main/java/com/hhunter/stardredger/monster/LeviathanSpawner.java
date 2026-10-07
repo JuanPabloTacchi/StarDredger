@@ -20,11 +20,11 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  */
 public final class LeviathanSpawner {
     private static final int CHECK_INTERVAL_TICKS = 600;
-    private static final double MIN_DISTANCE = 90.0;
-    private static final double MAX_DISTANCE = 120.0;
+    private static final double MIN_DISTANCE = 100.0;
+    private static final double MAX_DISTANCE = 140.0;
     // Starts this far back along its path, so it crosses in front of the player rather than appearing there.
     private static final double RUN_UP = 40.0;
-    private static final double START_DEPTH = 6.0;
+    private static final double START_DEPTH = 12.0;
     private static final double ONE_AT_A_TIME_RANGE = 300.0;
 
     private LeviathanSpawner() {

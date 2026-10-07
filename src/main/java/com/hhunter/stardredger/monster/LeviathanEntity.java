@@ -22,7 +22,8 @@ import net.minecraft.world.phys.Vec3;
  * ship, its back breaking the surface, then dives and is gone. Rarely, it turns and charges the
  * ship instead, tearing a huge hole in it with a single hit. Cannot be harmed by normal means.
  *
- * Placeholder built on the Elder Guardian model, blown up four times.
+ * Around thirty blocks long; swims deep enough that only its towering spined sail breaks the
+ * surface while it passes.
  */
 public class LeviathanEntity extends ElderGuardian implements Banishable {
     private static final double PASS_SPEED = 0.25;
@@ -34,11 +35,11 @@ public class LeviathanEntity extends ElderGuardian implements Banishable {
     private static final int DIVE_DURATION_TICKS = 80;
     private static final float MAX_TURN_PER_TICK = 3.0F;
     // While passing, the back rises close to the surface and sinks again in a slow wave.
-    private static final double MEAN_DEPTH = 4.0;
+    private static final double MEAN_DEPTH = 10.0;
     private static final double DEPTH_SWING = 3.0;
     private static final double DEPTH_WAVE_SPEED = 0.03;
-    // How far the bellow of a leviathan carries: volume 8 is heard up to 128 blocks away.
-    private static final float CALL_VOLUME = 8.0F;
+    // How far the bellow of a leviathan carries: volume 12 is heard up to 192 blocks away.
+    private static final float CALL_VOLUME = 12.0F;
     private static final float CALL_PITCH = 0.35F;
 
     private enum Phase { PASSING, CHARGING, DIVING }

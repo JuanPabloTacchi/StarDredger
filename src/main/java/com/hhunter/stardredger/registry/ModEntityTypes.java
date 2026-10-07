@@ -4,6 +4,7 @@ import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.hallucination.PhantomRockEntity;
 import com.hhunter.stardredger.monster.GhostShipEntity;
 import com.hhunter.stardredger.monster.LeviathanEntity;
+import com.hhunter.stardredger.monster.LureShipEntity;
 import com.hhunter.stardredger.monster.TentacleEntity;
 import com.hhunter.stardredger.monster.SeaMonsterEntity;
 import net.minecraft.core.registries.Registries;
@@ -20,7 +21,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Atributes:
  *     ENTITY_TYPES: Deferred register of the mod's entity types.
  *     SEA_MONSTER: Monster that rams ships; sized like an Elder Guardian.
- *     GHOST_SHIP: Ghost ship drawn by madness that rams players' ships.
+ *     GHOST_SHIP: Rare night sighting of a ghost ship that fades away when approached.
+ *     LURE_SHIP: Fishing boat that is the lure of an abyssal angler, which rams players' ships.
  *     LEVIATHAN: Gigantic creature that passes by in the deep ocean and rarely charges ships.
  *     TENTACLE: Tentacle that grips and slams a maddened player's ship.
  *     PHANTOM_ROCK: Hallucinated rock only its player sees, which still damages their ship.
@@ -45,13 +47,22 @@ public final class ModEntityTypes {
                     .clientTrackingRange(10)
                     .build(StarDredger.id("ghost_ship").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LureShipEntity>> LURE_SHIP =
+            ENTITY_TYPES.register("lure_ship", () -> EntityType.Builder
+                    .of(LureShipEntity::new, MobCategory.MONSTER)
+                    .sized(5.0F, 3.0F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build(StarDredger.id("lure_ship").toString()));
+
     public static final DeferredHolder<EntityType<?>, EntityType<LeviathanEntity>> LEVIATHAN =
             ENTITY_TYPES.register("leviathan", () -> EntityType.Builder
                     .of(LeviathanEntity::new, MobCategory.MONSTER)
-                    .sized(8.0F, 8.0F)
+                    .sized(12.0F, 8.0F)
                     .eyeHeight(4.0F)
                     .fireImmune()
                     .clientTrackingRange(16)
+                    .updateInterval(2)
                     .build(StarDredger.id("leviathan").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<TentacleEntity>> TENTACLE =
@@ -88,6 +99,7 @@ public final class ModEntityTypes {
     public static void onCreateAttributes(EntityAttributeCreationEvent event) {
         event.put(SEA_MONSTER.get(), SeaMonsterEntity.createAttributes().build());
         event.put(GHOST_SHIP.get(), GhostShipEntity.createAttributes().build());
+        event.put(LURE_SHIP.get(), LureShipEntity.createAttributes().build());
         event.put(LEVIATHAN.get(), SeaMonsterEntity.createAttributes().add(Attributes.MAX_HEALTH, 1000.0).build());
     }
 }

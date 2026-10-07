@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.monster;
 
 import com.hhunter.stardredger.StarDredgerConfig;
+import com.hhunter.stardredger.registry.ModEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -22,19 +23,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ghost ship drawn by madness. It appears far away and drifts, watching; when a player's ship
- * comes close it glides after it on the surface and rams it. Cannot be harmed by normal means.
+ * Ghost ship: a rare night sighting of an old sailing ship drifting in the distance. It never
+ * attacks; when anyone comes close it fades away, and it is gone by morning anyway.
+ * Cannot be harmed by normal means.
  */
 public class GhostShipEntity extends Monster implements Banishable {
-    // Blocks per tick at full speed.
-    private static final double GLIDE_SPEED = 0.35;
-    private static final float MAX_TURN_PER_TICK = 6.0F;
+    // Blocks per tick.
+    private static final double DRIFT_SPEED = 0.06;
     // How deep the hull sits in the water.
     private static final double DRAFT = 0.3;
-
-    private final ShipHunterRetreat retreat = new ShipHunterRetreat();
-    private Vec3 glideTarget;
-    private double glideSpeed;
+    private static final int LIFETIME_TICKS = 6000;
 
     /**
      * Creates the ghost ship.
@@ -50,31 +48,36 @@ public class GhostShipEntity extends Monster implements Banishable {
     }
 
     /**
+     * Creates a ghost ship drifting along a heading.
+     *
+     * Args:
+     *     level: Level of the sighting.
+     *     pos: Position on the water surface.
+     *     yaw: Heading it drifts towards, in degrees.
+     *
+     * Returns:
+     *     The ghost ship, not yet added to the level.
+     */
+    public static GhostShipEntity create(ServerLevel level, Vec3 pos, float yaw) {
+        GhostShipEntity ship = new GhostShipEntity(ModEntityTypes.GHOST_SHIP.get(), level);
+        ship.moveTo(pos.x, pos.y, pos.z, yaw, 0.0F);
+        ship.yBodyRot = yaw;
+        ship.yHeadRot = yaw;
+        return ship;
+    }
+
+    /**
      * Returns:
      *     Attributes of the ghost ship.
      */
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0)
-                .add(Attributes.FOLLOW_RANGE, 96.0);
+                .add(Attributes.MAX_HEALTH, 100.0);
     }
 
     @Override
     protected void registerGoals() {
-        ShipHunterMovement glide = new ShipHunterMovement() {
-            @Override
-            public void moveTowards(Vec3 aim, double speed) {
-                glideTarget = aim;
-                glideSpeed = GLIDE_SPEED * speed;
-            }
-
-            @Override
-            public void stop() {
-                glideTarget = null;
-            }
-        };
-        goalSelector.addGoal(1, new RamShipGoal(this, glide, StarDredgerConfig.GHOST_SHIP_ENGAGE_RANGE::get,
-                StarDredgerConfig.MONSTER_BLOCKS_PER_HIT::get, 1.0));
+        // No goals: it only drifts, and vanishes when approached.
     }
 
     @Override
@@ -84,34 +87,16 @@ public class GhostShipEntity extends Monster implements Banishable {
             spawnGhostlyParticles();
             return;
         }
-        glide();
+        drift();
     }
 
-    // Turns towards the target and sails forward, riding the water surface.
-    private void glide() {
-        float yaw = getYRot();
-        double step = 0.0;
-        if (glideTarget != null) {
-            double dx = glideTarget.x - getX();
-            double dz = glideTarget.z - getZ();
-            float targetYaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
-            yaw = Mth.approachDegrees(yaw, targetYaw, MAX_TURN_PER_TICK);
-            step = Math.min(glideSpeed, Math.sqrt(dx * dx + dz * dz));
-        } else {
-            Player watched = ShipTargets.closestPlayerOnShip(this, StarDredgerConfig.MONSTER_GIVE_UP_DISTANCE.get());
-            if (watched != null) {
-                float towardsPlayer = (float) (Mth.atan2(watched.getZ() - getZ(), watched.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
-                yaw = Mth.approachDegrees(yaw, towardsPlayer, MAX_TURN_PER_TICK / 4);
-            }
-        }
-
-        double radians = Math.toRadians(yaw);
-        double x = getX() - Math.sin(radians) * step;
-        double z = getZ() + Math.cos(radians) * step;
+    private void drift() {
+        double radians = Math.toRadians(getYRot());
+        double x = getX() - Math.sin(radians) * DRIFT_SPEED;
+        double z = getZ() + Math.cos(radians) * DRIFT_SPEED;
         setPos(x, surfaceY(x, z), z);
-        setYRot(yaw);
-        yBodyRot = yaw;
-        yHeadRot = yaw;
+        yBodyRot = getYRot();
+        yHeadRot = getYRot();
     }
 
     // Rides the water surface; keeps its height over land or unloaded chunks.
@@ -133,7 +118,11 @@ public class GhostShipEntity extends Monster implements Banishable {
 
     @Override
     protected void customServerAiStep() {
-        if (tickCount % ShipHunterRetreat.CHECK_INTERVAL_TICKS == 0 && retreat.shouldLeave(this)) banish();
+        if (tickCount % 10 != 0) return;
+        double vanishDistance = StarDredgerConfig.GHOST_SHIP_VANISH_DISTANCE.get();
+        Player near = level().getNearestPlayer(this, vanishDistance);
+        boolean approached = near != null && !near.isSpectator();
+        if (approached || level().isDay() || tickCount > LIFETIME_TICKS) banish();
     }
 
     // Dissolves into wandering souls, then the ghost ship is gone.
@@ -149,7 +138,7 @@ public class GhostShipEntity extends Monster implements Banishable {
 
     @Override
     public void travel(Vec3 travelVector) {
-        // Movement is driven by glide(); vanilla physics would sink or push it.
+        // Movement is driven by drift(); vanilla physics would sink or push it.
     }
 
     @Override
@@ -164,6 +153,11 @@ public class GhostShipEntity extends Monster implements Banishable {
 
     @Override
     protected void doPush(Entity entity) {
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
     }
 
     @Override

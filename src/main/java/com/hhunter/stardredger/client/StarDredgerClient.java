@@ -19,8 +19,8 @@ import net.neoforged.neoforge.common.NeoForge;
  */
 @Mod(value = StarDredger.MOD_ID, dist = Dist.CLIENT)
 public class StarDredgerClient {
-    // The leviathan model is about 4.6 blocks long at scale 1.
-    private static final float LEVIATHAN_SCALE = 3.0F;
+    // The leviathan model is about 4.6 blocks long at scale 1, so 6.5 makes it about 30 blocks long.
+    private static final float LEVIATHAN_SCALE = 6.5F;
     private static final float SEA_MONSTER_SCALE = 0.9F;
 
     /**
@@ -42,6 +42,7 @@ public class StarDredgerClient {
             event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), context -> new AbyssalCreatureRenderer<>(context, SEA_MONSTER_SCALE));
             event.registerEntityRenderer(ModEntityTypes.PHANTOM_ROCK.get(), PhantomRockRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.GHOST_SHIP.get(), GhostShipRenderer::new);
+            event.registerEntityRenderer(ModEntityTypes.LURE_SHIP.get(), LureShipRenderer::new);
             event.registerEntityRenderer(ModEntityTypes.LEVIATHAN.get(), context -> new AbyssalCreatureRenderer<>(context, LEVIATHAN_SCALE));
             event.registerEntityRenderer(ModEntityTypes.TENTACLE.get(), TentacleRenderer::new);
         });

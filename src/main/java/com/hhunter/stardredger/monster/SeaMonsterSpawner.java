@@ -17,12 +17,12 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
- * Spawns ghost ships on the ocean around maddened players aboard ships, far enough to be seen
- * drifting in the distance before they notice the player.
+ * Spawns lure ships on the ocean around maddened players aboard ships, far enough to be seen idling
+ * like any trawler before their anglers notice the player.
  */
 public final class SeaMonsterSpawner {
     private static final int CHECK_INTERVAL_TICKS = 200;
-    // How deep the ghost ship's hull sits in the water.
+    // How deep the lure ship's hull sits in the water.
     private static final double DRAFT = 0.3;
     private static final double NEARBY_MONSTER_RANGE = 96.0;
 
@@ -58,7 +58,7 @@ public final class SeaMonsterSpawner {
 
     private static int countMonstersNear(ServerLevel level, ServerPlayer player) {
         AABB area = player.getBoundingBox().inflate(NEARBY_MONSTER_RANGE);
-        return level.getEntitiesOfClass(GhostShipEntity.class, area).size();
+        return level.getEntitiesOfClass(LureShipEntity.class, area).size();
     }
 
     private static void trySpawnNear(ServerLevel level, ServerPlayer player) {
@@ -76,10 +76,10 @@ public final class SeaMonsterSpawner {
         BlockPos surface = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
         if (!level.getFluidState(surface).is(FluidTags.WATER) || !level.getBiome(surface).is(BiomeTags.IS_OCEAN)) return;
 
-        GhostShipEntity ghostShip = ModEntityTypes.GHOST_SHIP.get().create(level);
-        if (ghostShip == null) return;
-        ghostShip.moveTo(x + 0.5, surface.getY() + 1 - DRAFT, z + 0.5, random.nextFloat() * 360.0F, 0.0F);
-        ghostShip.finalizeSpawn(level, level.getCurrentDifficultyAt(surface), MobSpawnType.EVENT, null);
-        level.addFreshEntity(ghostShip);
+        LureShipEntity lureShip = ModEntityTypes.LURE_SHIP.get().create(level);
+        if (lureShip == null) return;
+        lureShip.moveTo(x + 0.5, surface.getY() + 1 - DRAFT, z + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        lureShip.finalizeSpawn(level, level.getCurrentDifficultyAt(surface), MobSpawnType.EVENT, null);
+        level.addFreshEntity(lureShip);
     }
 }
