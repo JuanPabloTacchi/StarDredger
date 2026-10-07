@@ -1,6 +1,7 @@
 package com.hhunter.stardredger.monster;
 
 import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -9,6 +10,9 @@ import net.minecraft.world.entity.player.Player;
  * Finds players aboard Sable ships, the prey of sea monsters.
  */
 public final class ShipTargets {
+    // How far outside a ship's bounds an entity still counts as aboard, in blocks.
+    private static final double ABOARD_MARGIN = 0.5;
+
     private ShipTargets() {
     }
 
@@ -24,8 +28,27 @@ public final class ShipTargets {
      */
     public static SubLevel huntableShipOf(Player player) {
         if (player.isCreative() || player.isSpectator() || !player.isAlive()) return null;
-        SubLevel ship = Sable.HELPER.getTrackingOrVehicleSubLevel(player);
-        return ship == null || ship.isRemoved() ? null : ship;
+        return shipOf(player);
+    }
+
+    /**
+     * Gets the ship an entity is aboard: standing on it, riding a seat on it, or inside its bounds.
+     *
+     * Args:
+     *     entity: Entity to check.
+     *
+     * Returns:
+     *     The ship, or null if the entity is not aboard any.
+     */
+    public static SubLevel shipOf(Entity entity) {
+        SubLevel ship = Sable.HELPER.getTrackingOrVehicleSubLevel(entity);
+        if (ship != null && !ship.isRemoved()) return ship;
+        // Seats and helms do not always register their rider with the ship; fall back to the ship's bounds.
+        BoundingBox3d around = new BoundingBox3d(entity.getBoundingBox().inflate(ABOARD_MARGIN));
+        for (SubLevel candidate : Sable.HELPER.getAllIntersecting(entity.level(), around)) {
+            if (!candidate.isRemoved()) return candidate;
+        }
+        return null;
     }
 
     /**

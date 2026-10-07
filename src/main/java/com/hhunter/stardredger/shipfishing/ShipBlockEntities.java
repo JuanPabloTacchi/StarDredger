@@ -1,5 +1,6 @@
 package com.hhunter.stardredger.shipfishing;
 
+import com.hhunter.stardredger.monster.ShipTargets;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,7 +26,7 @@ public final class ShipBlockEntities {
      *     The closest candidate on the same ship, or null if the player is not on a ship or none is aboard.
      */
     public static <T extends BlockEntity> T closestOnShipOf(ServerPlayer player, Collection<T> loaded) {
-        SubLevel ship = Sable.HELPER.getTrackingOrVehicleSubLevel(player);
+        SubLevel ship = ShipTargets.shipOf(player);
         if (ship == null) return null;
 
         T closest = null;

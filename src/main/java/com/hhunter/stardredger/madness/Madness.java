@@ -1,10 +1,10 @@
 package com.hhunter.stardredger.madness;
 
+import com.hhunter.stardredger.monster.ShipTargets;
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.StarDredgerConfig;
 import com.hhunter.stardredger.network.MadnessPayload;
 import com.mojang.serialization.Codec;
-import dev.ryanhcode.sable.Sable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
@@ -94,7 +94,7 @@ public final class Madness {
     // At sea: in an ocean biome and not standing on solid ground (a ship deck counts as sea).
     private static boolean isAtSea(ServerPlayer player) {
         if (!player.level().getBiome(player.blockPosition()).is(BiomeTags.IS_OCEAN)) return false;
-        boolean onShip = Sable.HELPER.getTrackingOrVehicleSubLevel(player) != null;
+        boolean onShip = ShipTargets.shipOf(player) != null;
         boolean onLand = player.onGround() && !player.isInWater() && player.getVehicle() == null;
         return onShip || !onLand;
     }

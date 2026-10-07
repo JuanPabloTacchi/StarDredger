@@ -1,5 +1,6 @@
 package com.hhunter.stardredger.shipfishing;
 
+import com.hhunter.stardredger.monster.ShipTargets;
 import com.hhunter.stardredger.fishing.FishingSpot;
 import com.hhunter.stardredger.fishing.FishingSpotManager;
 import com.wdiscute.starcatcher.SCTags;
@@ -69,7 +70,7 @@ public final class ShipFishing {
      *     player: Player who pressed the ship fishing key.
      */
     public static void tryStartFromHelm(ServerPlayer player) {
-        if (Sable.HELPER.getTrackingOrVehicleSubLevel(player) == null) {
+        if (ShipTargets.shipOf(player) == null) {
             fail(player, "message.stardredger.station.not_on_ship");
             return;
         }
