@@ -40,7 +40,7 @@ public final class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<GhostShipEntity>> GHOST_SHIP =
             ENTITY_TYPES.register("ghost_ship", () -> EntityType.Builder
                     .of(GhostShipEntity::new, MobCategory.MONSTER)
-                    .sized(4.0F, 2.5F)
+                    .sized(5.0F, 3.0F)
                     .fireImmune()
                     .clientTrackingRange(10)
                     .build(StarDredger.id("ghost_ship").toString()));
