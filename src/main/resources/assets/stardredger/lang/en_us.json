@@ -33,6 +33,8 @@
   "command.stardredger.ambush": "Raised %s tentacles around the ship of %s",
   "command.stardredger.leviathan": "A leviathan rises near %s",
   "command.stardredger.leviathan.failed": "No deep ocean where the leviathan would rise; try again or sail further out",
+  "command.stardredger.ghostship": "A ghost ship drifts into view of %s",
+  "command.stardredger.ghostship.failed": "No open ocean where the ghost ship would appear; try again",
   "message.stardredger.deep_angler.request": "The Deep Angler whispers: \"Bring me a %s. I will give you %s emeralds and %s %s.\"",
   "message.stardredger.deep_angler.thanks": "The Deep Angler takes the %s with trembling hands.",
   "message.stardredger.deep_angler.done": "The Deep Angler has what it wanted today. Come back tomorrow.",

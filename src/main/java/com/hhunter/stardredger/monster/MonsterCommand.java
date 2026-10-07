@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * "/stardredger ambush|strike|leviathan" commands to trigger rare sea events on demand, for admins and testing.
+ * "/stardredger ambush|strike|leviathan|ghostship" commands to trigger rare sea events on demand, for admins and testing.
  */
 public final class MonsterCommand {
     private static final int PERMISSION_LEVEL = 2;
@@ -35,6 +35,9 @@ public final class MonsterCommand {
                 .then(Commands.literal("strike")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(MonsterCommand::strike)))
+                .then(Commands.literal("ghostship")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(MonsterCommand::ghostShip)))
                 .then(Commands.literal("leviathan")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(context -> leviathan(context, false))
@@ -64,6 +67,16 @@ public final class MonsterCommand {
         int raised = TentacleSpawner.strike(player.serverLevel(), player, ship) ? 1 : 0;
         context.getSource().sendSuccess(() -> Component.translatable("command.stardredger.ambush", raised, player.getDisplayName()), true);
         return raised;
+    }
+
+    private static int ghostShip(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(context, "player");
+        if (!GhostShipSpawner.trySpawnSighting(player.serverLevel(), player)) {
+            context.getSource().sendFailure(Component.translatable("command.stardredger.ghostship.failed"));
+            return 0;
+        }
+        context.getSource().sendSuccess(() -> Component.translatable("command.stardredger.ghostship", player.getDisplayName()), true);
+        return 1;
     }
 
     private static int leviathan(CommandContext<CommandSourceStack> context, boolean aggressive) throws CommandSyntaxException {
