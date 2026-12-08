@@ -14,6 +14,14 @@ Requires JDK 21.
 ./gradlew runServer    # dev server
 ```
 
+## Release
+
+1. Bump `mod_version` in `gradle.properties` and move the `Unreleased` notes in `CHANGELOG.md` under the new version.
+2. Commit, then tag and push: `git tag v0.1.1 && git push origin v0.1.1`.
+3. CI builds the jar and attaches it to a GitHub release.
+
+Bugs go to [GitHub Issues](https://github.com/JuanPabloTacchi/StarDredger/issues).
+
 ## License
 
 The Java source code for StarDredger is distributed under the license in [LICENSE](LICENSE).
