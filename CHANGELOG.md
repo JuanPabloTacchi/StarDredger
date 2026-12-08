@@ -4,6 +4,7 @@ All notable changes to StarDredger. Versions follow `mod_version` in `gradle.pro
 
 ## [Unreleased]
 
+- Glowing fishing spots only show while you are aboard a ship or riding a boat.
 - `/stardredger madness disable|enable|status` turns the madness mechanic off (and back on) for the whole world. While off, everyone's madness stays at 0, so hallucinations, madness-driven monsters and tentacles stop. The setting is saved with the world.
 
 ## [0.1.1]
