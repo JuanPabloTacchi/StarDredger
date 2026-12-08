@@ -87,7 +87,7 @@ public final class ModItems {
     public static final DeferredItem<Item> SHARDBACK_HERRING = registerAberrantFish("shardback_herring");
     public static final DeferredItem<Item> INVERTED_JELLY = registerAberrantFish("inverted_jelly");
     public static final DeferredItem<Item> MANY_EYED_TUNA = registerAberrantFish("many_eyed_tuna");
-    // Aberrations of other fishing mods' fish; only catchable when that mod is loaded.
+    // Generated aberrations of Starcatcher's and other fishing mods' fish; only catchable when that mod is loaded.
     private static final Map<ResourceLocation, String> REQUIRED_MOD_BY_ID = new HashMap<>();
     public static final Map<ModdedAberrantFish.Entry, DeferredItem<Item>> MODDED_ABERRANT_FISH = registerModdedAberrantFish();
 

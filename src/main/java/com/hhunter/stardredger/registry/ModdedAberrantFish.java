@@ -3,12 +3,13 @@ package com.hhunter.stardredger.registry;
 import java.util.List;
 
 /**
- * Table of the aberrant fish based on other fishing mods' fish: one per fish of Aquaculture, Tide,
- * Hybrid Aquatic, Unusual Fish Mod and Nether Depths Upgrade. Their catch data lives in
- * data/stardredger/starcatcher/fish and only loads when the base fish's mod is present.
+ * Table of the generated aberrant fish: one per Starcatcher fish not covered by ModItems' own aberrant
+ * fish, and one per fish of Aquaculture, Tide, Hybrid Aquatic, Unusual Fish Mod and Nether Depths
+ * Upgrade. Their catch data lives in data/stardredger/starcatcher/fish; the other mods' fish only load
+ * when that mod is present.
  *
  * Atributes:
- *     ENTRIES: Every modded aberrant fish, grouped by mod.
+ *     ENTRIES: Every generated aberrant fish, grouped by base mod.
  */
 public final class ModdedAberrantFish {
     /**
@@ -36,7 +37,7 @@ public final class ModdedAberrantFish {
     }
 
     /**
-     * One modded aberrant fish.
+     * One generated aberrant fish.
      *
      * Atributes:
      *     name: Item id path.
@@ -47,6 +48,119 @@ public final class ModdedAberrantFish {
     }
 
     public static final List<Entry> ENTRIES = List.of(
+            // Starcatcher.
+            new Entry("many_eyed_agave_bream", "starcatcher", Tier.RARE),
+            new Entry("glowing_amethystback", "starcatcher", Tier.EPIC),
+            new Entry("riddled_aquamarine_pike", "starcatcher", Tier.RARE),
+            new Entry("cracked_aurora", "starcatcher", Tier.LEGENDARY),
+            new Entry("fanged_azure_crystalback_minnow", "starcatcher", Tier.LEGENDARY),
+            new Entry("staring_black_eel", "starcatcher", Tier.RARE),
+            new Entry("grinning_blossomfish", "starcatcher", Tier.RARE),
+            new Entry("riddled_blue_crystal_fin", "starcatcher", Tier.RARE),
+            new Entry("grinning_blue_ice_pike", "starcatcher", Tier.EPIC),
+            new Entry("skinless_bluegigi", "starcatcher", Tier.RARE),
+            new Entry("bleached_boreal", "starcatcher", Tier.EPIC),
+            new Entry("bloated_bright_amethyst_snapper", "starcatcher", Tier.EPIC),
+            new Entry("riddled_cactifish", "starcatcher", Tier.EPIC),
+            new Entry("weeping_carpenjoe", "starcatcher", Tier.EPIC),
+            new Entry("split_cerberay", "starcatcher", Tier.LEGENDARY),
+            new Entry("cracked_charfish", "starcatcher", Tier.RARE),
+            new Entry("skinless_chorus_crab", "starcatcher", Tier.EPIC),
+            new Entry("bleached_chorus_minnow", "starcatcher", Tier.RARE),
+            new Entry("hollow_cinder_squid", "starcatcher", Tier.RARE),
+            new Entry("bloated_cloudfin", "starcatcher", Tier.LEGENDARY),
+            new Entry("withered_crystalback_boreal", "starcatcher", Tier.RARE),
+            new Entry("many_eyed_crystalback_minnow", "starcatcher", Tier.RARE),
+            new Entry("bloated_crystalback_sturgeon", "starcatcher", Tier.RARE),
+            new Entry("cracked_crystalback_trout", "starcatcher", Tier.RARE),
+            new Entry("bloated_dark_amethyst_snapper", "starcatcher", Tier.EPIC),
+            new Entry("staring_deepslatefish", "starcatcher", Tier.LEGENDARY),
+            new Entry("tendriled_downfall_bream", "starcatcher", Tier.RARE),
+            new Entry("staring_dreamliner", "starcatcher", Tier.RARE),
+            new Entry("skinless_driftfin", "starcatcher", Tier.RARE),
+            new Entry("many_eyed_drifting_bream", "starcatcher", Tier.RARE),
+            new Entry("bloated_dripfin", "starcatcher", Tier.RARE),
+            new Entry("riddled_elderscale", "starcatcher", Tier.RARE),
+            new Entry("weeping_embergill", "starcatcher", Tier.RARE),
+            new Entry("split_end_glow", "starcatcher", Tier.RARE),
+            new Entry("tendriled_fossilized_angelfish", "starcatcher", Tier.RARE),
+            new Entry("skinless_frostgill_chub", "starcatcher", Tier.RARE),
+            new Entry("many_eyed_frostjaw_trout", "starcatcher", Tier.RARE),
+            new Entry("barbed_garnet_mackerel", "starcatcher", Tier.RARE),
+            new Entry("cracked_geode_eel", "starcatcher", Tier.EPIC),
+            new Entry("bleached_ghostly_pike", "starcatcher", Tier.RARE),
+            new Entry("split_glowing_dark", "starcatcher", Tier.RARE),
+            new Entry("bloated_glowstone_pufferfish", "starcatcher", Tier.RARE),
+            new Entry("riddled_glowstone_seeker", "starcatcher", Tier.RARE),
+            new Entry("barbed_gold_fan", "starcatcher", Tier.RARE),
+            new Entry("rotting_hollowbelly_darter", "starcatcher", Tier.RARE),
+            new Entry("cracked_icetooth_sturgeon", "starcatcher", Tier.RARE),
+            new Entry("veined_joel", "starcatcher", Tier.LEGENDARY),
+            new Entry("hollow_king_of_the_frost", "starcatcher", Tier.LEGENDARY),
+            new Entry("skinless_lava_crab", "starcatcher", Tier.EPIC),
+            new Entry("withered_lightning_bass", "starcatcher", Tier.EPIC),
+            new Entry("skinless_lilac_minnow", "starcatcher", Tier.RARE),
+            new Entry("cracked_lily_snapper", "starcatcher", Tier.RARE),
+            new Entry("bleached_livid_bamboo", "starcatcher", Tier.EPIC),
+            new Entry("fanged_lush_pike", "starcatcher", Tier.EPIC),
+            new Entry("hollow_magma_fish", "starcatcher", Tier.RARE),
+            new Entry("skinless_mirage_carp", "starcatcher", Tier.RARE),
+            new Entry("staring_mistback_chub", "starcatcher", Tier.RARE),
+            new Entry("fanged_molten_deepslate_crab", "starcatcher", Tier.EPIC),
+            new Entry("bloated_molten_shrimp", "starcatcher", Tier.RARE),
+            new Entry("withered_morganite", "starcatcher", Tier.RARE),
+            new Entry("tendriled_mossfin", "starcatcher", Tier.RARE),
+            new Entry("barbed_mothfish", "starcatcher", Tier.RARE),
+            new Entry("barbed_nebula_squid", "starcatcher", Tier.EPIC),
+            new Entry("fanged_oasis_sturgeon", "starcatcher", Tier.LEGENDARY),
+            new Entry("barbed_obidontiee", "starcatcher", Tier.RARE),
+            new Entry("veined_obsidian_crab", "starcatcher", Tier.EPIC),
+            new Entry("split_obsidian_eel", "starcatcher", Tier.LEGENDARY),
+            new Entry("rotting_pale_carp", "starcatcher", Tier.RARE),
+            new Entry("skinless_pale_pinfish", "starcatcher", Tier.RARE),
+            new Entry("bleached_peakdweller", "starcatcher", Tier.RARE),
+            new Entry("bleached_petal_bass", "starcatcher", Tier.RARE),
+            new Entry("staring_petaldrift_carp", "starcatcher", Tier.RARE),
+            new Entry("grinning_pinfish", "starcatcher", Tier.RARE),
+            new Entry("bleached_pink_koi", "starcatcher", Tier.RARE),
+            new Entry("many_eyed_pure_strain", "starcatcher", Tier.LEGENDARY),
+            new Entry("weeping_purple_carp", "starcatcher", Tier.EPIC),
+            new Entry("grinning_pyrotrout", "starcatcher", Tier.RARE),
+            new Entry("bloated_rainfin", "starcatcher", Tier.RARE),
+            new Entry("bloated_ripple_catfish", "starcatcher", Tier.RARE),
+            new Entry("bleached_rockgill", "starcatcher", Tier.RARE),
+            new Entry("bloated_rose_siamese_fish", "starcatcher", Tier.EPIC),
+            new Entry("staring_sage_catfish", "starcatcher", Tier.EPIC),
+            new Entry("hollow_sandtail", "starcatcher", Tier.RARE),
+            new Entry("skinless_scalding_pike", "starcatcher", Tier.RARE),
+            new Entry("bloated_scorched_bloodsucker", "starcatcher", Tier.LEGENDARY),
+            new Entry("weeping_scorchfish", "starcatcher", Tier.RARE),
+            new Entry("fanged_sculkfish", "starcatcher", Tier.EPIC),
+            new Entry("hollow_shadowfin", "starcatcher", Tier.RARE),
+            new Entry("glowing_shroomfish", "starcatcher", Tier.EPIC),
+            new Entry("bloated_silverfin_pike", "starcatcher", Tier.RARE),
+            new Entry("riddled_silverveil_perch", "starcatcher", Tier.RARE),
+            new Entry("many_eyed_sludge_catfish", "starcatcher", Tier.RARE),
+            new Entry("staring_spacejelly", "starcatcher", Tier.RARE),
+            new Entry("bloated_sporefish", "starcatcher", Tier.RARE),
+            new Entry("bleached_stonefish", "starcatcher", Tier.LEGENDARY),
+            new Entry("barbed_sun_seeking_carp", "starcatcher", Tier.RARE),
+            new Entry("withered_suneater", "starcatcher", Tier.RARE),
+            new Entry("tendriled_sunflower_carp", "starcatcher", Tier.RARE),
+            new Entry("barbed_sunny_sturgeon", "starcatcher", Tier.RARE),
+            new Entry("split_the_quarrish", "starcatcher", Tier.RARE),
+            new Entry("split_thunder_bass", "starcatcher", Tier.EPIC),
+            new Entry("tendriled_twilight_koi", "starcatcher", Tier.RARE),
+            new Entry("staring_vesani", "starcatcher", Tier.LEGENDARY),
+            new Entry("tendriled_vivid_moss", "starcatcher", Tier.RARE),
+            new Entry("glowing_voidbiter", "starcatcher", Tier.LEGENDARY),
+            new Entry("barbed_voidfin", "starcatcher", Tier.EPIC),
+            new Entry("skinless_ward", "starcatcher", Tier.LEGENDARY),
+            new Entry("fanged_whiteveil", "starcatcher", Tier.RARE),
+            new Entry("rotting_willish", "starcatcher", Tier.RARE),
+            new Entry("fanged_willow_bream", "starcatcher", Tier.EPIC),
+            new Entry("glowing_wintery_pike", "starcatcher", Tier.RARE),
+            new Entry("grinning_yellowstone_fish", "starcatcher", Tier.RARE),
             // Aquaculture.
             new Entry("tendril_catfish", "aquaculture", Tier.EPIC),
             new Entry("two_faced_halibut", "aquaculture", Tier.RARE),

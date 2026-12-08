@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stardredger:item/hollow_king_of_the_frost_ai"
+  }
+}

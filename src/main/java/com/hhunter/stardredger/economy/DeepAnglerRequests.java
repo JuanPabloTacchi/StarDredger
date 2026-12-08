@@ -66,7 +66,7 @@ public final class DeepAnglerRequests {
             new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
     );
 
-    // Modded aberrant fish pay by their table tier.
+    // Generated aberrant fish pay by their table tier.
     private static final List<Request> REQUESTS = Stream.concat(BASE_REQUESTS.stream(),
             ModItems.MODDED_ABERRANT_FISH.entrySet().stream().map(e -> {
                 ModdedAberrantFish.Tier tier = e.getKey().tier();

@@ -2189,6 +2189,1126 @@
           "percentile_increase": 2.0
         }
       ]
+    },
+    "stardredger:many_eyed_agave_bream": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:glowing_amethystback": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_aquamarine_pike": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_aurora": {
+      "base_value": 540,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_azure_crystalback_minnow": {
+      "base_value": 490,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_black_eel": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:grinning_blossomfish": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_blue_crystal_fin": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:grinning_blue_ice_pike": {
+      "base_value": 340,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_bluegigi": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_boreal": {
+      "base_value": 390,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_bright_amethyst_snapper": {
+      "base_value": 390,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_cactifish": {
+      "base_value": 390,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:weeping_carpenjoe": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_cerberay": {
+      "base_value": 510,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_charfish": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_chorus_crab": {
+      "base_value": 380,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_chorus_minnow": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:hollow_cinder_squid": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_cloudfin": {
+      "base_value": 500,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:withered_crystalback_boreal": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_crystalback_minnow": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_crystalback_sturgeon": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_crystalback_trout": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_dark_amethyst_snapper": {
+      "base_value": 410,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_deepslatefish": {
+      "base_value": 550,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_downfall_bream": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_dreamliner": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_driftfin": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_drifting_bream": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_dripfin": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_elderscale": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:weeping_embergill": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_end_glow": {
+      "base_value": 180,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_fossilized_angelfish": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_frostgill_chub": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_frostjaw_trout": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_garnet_mackerel": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_geode_eel": {
+      "base_value": 370,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_ghostly_pike": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_glowing_dark": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_glowstone_pufferfish": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_glowstone_seeker": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_gold_fan": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:rotting_hollowbelly_darter": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_icetooth_sturgeon": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:veined_joel": {
+      "base_value": 520,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:hollow_king_of_the_frost": {
+      "base_value": 480,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_lava_crab": {
+      "base_value": 360,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:withered_lightning_bass": {
+      "base_value": 370,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_lilac_minnow": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_lily_snapper": {
+      "base_value": 180,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_livid_bamboo": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_lush_pike": {
+      "base_value": 370,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:hollow_magma_fish": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_mirage_carp": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_mistback_chub": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_molten_deepslate_crab": {
+      "base_value": 350,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_molten_shrimp": {
+      "base_value": 180,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:withered_morganite": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_mossfin": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_mothfish": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_nebula_squid": {
+      "base_value": 350,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_oasis_sturgeon": {
+      "base_value": 480,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_obidontiee": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:veined_obsidian_crab": {
+      "base_value": 350,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_obsidian_eel": {
+      "base_value": 490,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:rotting_pale_carp": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_pale_pinfish": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_peakdweller": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_petal_bass": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_petaldrift_carp": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:grinning_pinfish": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_pink_koi": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_pure_strain": {
+      "base_value": 480,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:weeping_purple_carp": {
+      "base_value": 350,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:grinning_pyrotrout": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_rainfin": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_ripple_catfish": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_rockgill": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_rose_siamese_fish": {
+      "base_value": 350,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_sage_catfish": {
+      "base_value": 370,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:hollow_sandtail": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_scalding_pike": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_scorched_bloodsucker": {
+      "base_value": 540,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:weeping_scorchfish": {
+      "base_value": 250,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_sculkfish": {
+      "base_value": 340,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:hollow_shadowfin": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:glowing_shroomfish": {
+      "base_value": 370,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_silverfin_pike": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:riddled_silverveil_perch": {
+      "base_value": 210,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:many_eyed_sludge_catfish": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_spacejelly": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bloated_sporefish": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bleached_stonefish": {
+      "base_value": 500,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_sun_seeking_carp": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:withered_suneater": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_sunflower_carp": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_sunny_sturgeon": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_the_quarrish": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_thunder_bass": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_twilight_koi": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:staring_vesani": {
+      "base_value": 550,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:tendriled_vivid_moss": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:glowing_voidbiter": {
+      "base_value": 530,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:barbed_voidfin": {
+      "base_value": 340,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:skinless_ward": {
+      "base_value": 530,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_whiteveil": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:rotting_willish": {
+      "base_value": 190,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:fanged_willow_bream": {
+      "base_value": 360,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:glowing_wintery_pike": {
+      "base_value": 230,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:grinning_yellowstone_fish": {
+      "base_value": 160,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
     }
   }
 }

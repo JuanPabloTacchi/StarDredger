@@ -47,7 +47,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SHARDBACK_HERRING);
                         output.accept(ModItems.INVERTED_JELLY);
                         output.accept(ModItems.MANY_EYED_TUNA);
-                        // Aberrant fish of other fishing mods, shown only when that mod is loaded.
+                        // Generated aberrant fish, shown only when their base mod is loaded.
                         ModItems.MODDED_ABERRANT_FISH.values().stream()
                                 .filter(item -> ModItems.isAvailable(item.get()))
                                 .forEach(output::accept);
