@@ -14,6 +14,10 @@ Requires JDK 21.
 ./gradlew runServer    # dev server
 ```
 
+## Workflow
+
+`main` only changes through pull requests. Work on a `feat/<name>` (or `fix/<name>`) branch, push it and open a PR into `main`.
+
 ## Release
 
 1. Bump `mod_version` in `gradle.properties` and move the `Unreleased` notes in `CHANGELOG.md` under the new version.
