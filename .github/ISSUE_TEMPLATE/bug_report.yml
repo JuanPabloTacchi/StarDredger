@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in StarDredger is broken or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: StarDredger version
+      description: Shown in the mods list or in the jar name (stardredger-X.Y.Z.jar).
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Board a ship at night
+        2. Use the fishing winch on a fishing spot
+        3. ...
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where
+      options:
+        - Singleplayer
+        - Multiplayer (dedicated server)
+        - Multiplayer (LAN / open to LAN)
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods and versions
+      description: At least Create, Sable, Create Aeronautics and Starcatcher, plus anything that may be related.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash report or log
+      description: Attach `crash-reports/crash-*.txt` or `logs/latest.log`, or paste the relevant part.
+      render: text

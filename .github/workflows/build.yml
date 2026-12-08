@@ -23,3 +23,11 @@ jobs:
 
       - name: Build with Gradle
         run: ./gradlew build
+
+      # Keeps the jar of every build downloadable from the run page.
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: stardredger-${{ github.sha }}
+          path: build/libs/*.jar
+          retention-days: 30

@@ -51,6 +51,6 @@ Dredge-inspired seafaring: build your own ship, find glowing fishing spots and s
 [[dependencies.${mod_id}]]
     modId="starcatcher"
     type="required"
-    versionRange="[3.3.4,)"
+    versionRange="[4.4,)"
     ordering="AFTER"
     side="BOTH"
