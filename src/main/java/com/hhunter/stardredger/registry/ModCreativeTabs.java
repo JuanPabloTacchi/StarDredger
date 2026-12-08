@@ -47,6 +47,11 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SHARDBACK_HERRING);
                         output.accept(ModItems.INVERTED_JELLY);
                         output.accept(ModItems.MANY_EYED_TUNA);
+                        // Aberrant fish of other fishing mods, shown only when that mod is loaded.
+                        ModItems.ITEMS.getEntries().stream()
+                                .filter(item -> ModItems.MODDED_ABERRANT_FISH.containsKey(item.getId()))
+                                .filter(item -> ModItems.isAvailable(item.get()))
+                                .forEach(item -> output.accept(item.get()));
                         // Sea threats.
                         output.accept(ModItems.LURE_SHIP_SPAWN_EGG);
                         output.accept(ModItems.GHOST_SHIP_SPAWN_EGG);

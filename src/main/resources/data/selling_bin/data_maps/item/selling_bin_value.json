@@ -139,6 +139,206 @@
           "percentile_increase": 2.0
         }
       ]
+    },
+    "stardredger:tendril_catfish": {
+      "base_value": 380,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:two_faced_halibut": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:molar_piranha": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:petrified_arapaima": {
+      "base_value": 260,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:gaping_shark": {
+      "base_value": 420,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:bone_sturgeon": {
+      "base_value": 220,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:false_lure_anglerfish": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cracked_magma_mackerel": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:endless_oarfish": {
+      "base_value": 420,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:eclipsed_sunfish": {
+      "base_value": 380,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:nested_jaw_moray": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:blind_barreleye": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:seeing_sailfin": {
+      "base_value": 360,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:split_demon_herring": {
+      "base_value": 180,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:rotten_picklefish": {
+      "base_value": 170,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:cleaver_hatchetfish": {
+      "base_value": 200,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:lidless_eyeball_fish": {
+      "base_value": 380,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:ashen_searing_cod": {
+      "base_value": 240,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:screaming_soulsucker": {
+      "base_value": 420,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
+    },
+    "stardredger:boiling_pufferfish": {
+      "base_value": 400,
+      "processors": [
+        {
+          "type": "starcatcher:fishes_processor",
+          "golden_multiplier": 10.0,
+          "percentile_increase": 2.0
+        }
+      ]
     }
   }
 }

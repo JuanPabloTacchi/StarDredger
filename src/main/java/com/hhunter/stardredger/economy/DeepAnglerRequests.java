@@ -61,7 +61,27 @@ public final class DeepAnglerRequests {
             new Request(ModItems.BARBED_CRYOSPINE, 8, ModItems.REINFORCED_PLANKS, 6),
             new Request(ModItems.SHARDBACK_HERRING, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
             new Request(ModItems.INVERTED_JELLY, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
-            new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
+            new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.TENDRIL_CATFISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
+            new Request(ModItems.TWO_FACED_HALIBUT, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.MOLAR_PIRANHA, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.PETRIFIED_ARAPAIMA, 9, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.GAPING_SHARK, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.BONE_STURGEON, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.FALSE_LURE_ANGLERFISH, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.CRACKED_MAGMA_MACKEREL, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.ENDLESS_OARFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.ECLIPSED_SUNFISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
+            new Request(ModItems.NESTED_JAW_MORAY, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.BLIND_BARRELEYE, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.SEEING_SAILFIN, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
+            new Request(ModItems.SPLIT_DEMON_HERRING, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.ROTTEN_PICKLEFISH, 6, ModItems.REINFORCED_PLANKS, 4),
+            new Request(ModItems.CLEAVER_HATCHETFISH, 7, ModItems.REINFORCED_PLANKS, 5),
+            new Request(ModItems.LIDLESS_EYEBALL_FISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
+            new Request(ModItems.ASHEN_SEARING_COD, 8, ModItems.REINFORCED_PLANKS, 6),
+            new Request(ModItems.SCREAMING_SOULSUCKER, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
+            new Request(ModItems.BOILING_PUFFERFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
     );
 
     private DeepAnglerRequests() {
@@ -114,8 +134,9 @@ public final class DeepAnglerRequests {
 
     // Each villager has its own rotation, so neighbouring anglers usually ask for different fish.
     private static Request todaysRequest(Villager villager, long day) {
+        List<Request> available = REQUESTS.stream().filter(r -> ModItems.isAvailable(r.fish().get())).toList();
         long seed = villager.getUUID().getLeastSignificantBits() + day;
-        return REQUESTS.get((int) Math.floorMod(seed, (long) REQUESTS.size()));
+        return available.get((int) Math.floorMod(seed, (long) available.size()));
     }
 
     private static void give(Player player, ItemStack stack) {
