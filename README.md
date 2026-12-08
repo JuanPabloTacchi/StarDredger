@@ -16,7 +16,9 @@ Requires JDK 21.
 
 ## Workflow
 
-`main` only changes through pull requests. Work on a `feat/<name>` (or `fix/<name>`) branch, push it and open a PR into `main`.
+`main` only changes through pull requests. Each branch belongs to the version it ships in: `feat-<version>/<name>` (or `fix-<version>/<name>`), e.g. `feat-0.2.0/selling-bin-economy`. Open a PR into `main` from it.
+
+A version is the set of PRs with its prefix: once they are all merged, bump `mod_version`, move the `Unreleased` notes under it in `CHANGELOG.md` and tag the release.
 
 ## Release
 
