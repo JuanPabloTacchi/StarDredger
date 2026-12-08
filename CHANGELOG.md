@@ -4,6 +4,8 @@ All notable changes to StarDredger. Versions follow `mod_version` in `gradle.pro
 
 ## [Unreleased]
 
+- `/stardredger madness disable|enable|status` turns the madness mechanic off (and back on) for the whole world. While off, everyone's madness stays at 0, so hallucinations, madness-driven monsters and tentacles stop. The setting is saved with the world.
+
 ## [0.1.1]
 
 - Build against Starcatcher 4.4 and require Starcatcher 4.4 or newer.

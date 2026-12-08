@@ -5,6 +5,7 @@ import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.StarDredgerConfig;
 import com.hhunter.stardredger.network.MadnessPayload;
 import com.mojang.serialization.Codec;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.Mth;
@@ -58,8 +59,36 @@ public final class Madness {
      *     value: New madness; clamped between 0 and MAX.
      */
     public static void set(ServerPlayer player, float value) {
-        player.setData(MADNESS, Mth.clamp(value, 0.0F, MAX));
+        // While the mechanic is off, every source of madness (sea, surge engine, commands) is pinned at zero.
+        float clamped = isEnabled(player.server) ? Mth.clamp(value, 0.0F, MAX) : 0.0F;
+        player.setData(MADNESS, clamped);
         PacketDistributor.sendToPlayer(player, new MadnessPayload(get(player)));
+    }
+
+    /**
+     * Args:
+     *     server: Running server.
+     *
+     * Returns:
+     *     True if the madness mechanic is active in this world (toggled with "/stardredger madness enable|disable").
+     */
+    public static boolean isEnabled(MinecraftServer server) {
+        return MadnessToggleSavedData.get(server).isEnabled();
+    }
+
+    /**
+     * Turns the madness mechanic on or off for the whole world. Turning it off clears every online player's
+     * madness; players who join later are cleared on their first update.
+     *
+     * Args:
+     *     server: Running server.
+     *     enabled: New state.
+     */
+    public static void setEnabled(MinecraftServer server, boolean enabled) {
+        MadnessToggleSavedData.get(server).setEnabled(enabled);
+        if (!enabled) {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) set(player, 0.0F);
+        }
     }
 
     /**
@@ -79,6 +108,11 @@ public final class Madness {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (player.tickCount % UPDATE_INTERVAL_TICKS != 0) return;
+
+        if (!isEnabled(player.server)) {
+            set(player, 0.0F);
+            return;
+        }
 
         float perSecond;
         // Frozen for creative and spectator players, so values set by command stay put for testing.
