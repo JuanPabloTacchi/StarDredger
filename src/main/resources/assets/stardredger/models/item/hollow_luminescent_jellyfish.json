@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stardredger:item/hollow_luminescent_jellyfish_ai"
+  }
+}

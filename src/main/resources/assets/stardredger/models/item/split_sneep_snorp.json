@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stardredger:item/split_sneep_snorp_ai"
+  }
+}

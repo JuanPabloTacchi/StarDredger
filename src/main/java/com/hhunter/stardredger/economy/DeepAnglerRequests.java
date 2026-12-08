@@ -2,6 +2,7 @@ package com.hhunter.stardredger.economy;
 
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.registry.ModItems;
+import com.hhunter.stardredger.registry.ModdedAberrantFish;
 import com.hhunter.stardredger.registry.ModVillagers;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * The Deep Angler's daily request: each villager asks for one aberrant fish per day and pays a
@@ -47,7 +49,7 @@ public final class DeepAnglerRequests {
     }
 
     // Rarer fish, bigger rewards.
-    private static final List<Request> REQUESTS = List.of(
+    private static final List<Request> BASE_REQUESTS = List.of(
             new Request(ModItems.THREE_EYED_COD, 6, ModItems.REINFORCED_PLANKS, 4),
             new Request(ModItems.HOLLOW_SALMON, 8, ModItems.REINFORCED_PLANKS, 6),
             new Request(ModItems.WEEPING_ANGELFISH, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
@@ -61,28 +63,16 @@ public final class DeepAnglerRequests {
             new Request(ModItems.BARBED_CRYOSPINE, 8, ModItems.REINFORCED_PLANKS, 6),
             new Request(ModItems.SHARDBACK_HERRING, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
             new Request(ModItems.INVERTED_JELLY, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
-            new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
-            new Request(ModItems.TENDRIL_CATFISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
-            new Request(ModItems.TWO_FACED_HALIBUT, 8, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.MOLAR_PIRANHA, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
-            new Request(ModItems.PETRIFIED_ARAPAIMA, 9, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.GAPING_SHARK, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
-            new Request(ModItems.BONE_STURGEON, 8, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.FALSE_LURE_ANGLERFISH, 8, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.CRACKED_MAGMA_MACKEREL, 7, ModItems.REINFORCED_PLANKS, 5),
-            new Request(ModItems.ENDLESS_OARFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
-            new Request(ModItems.ECLIPSED_SUNFISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
-            new Request(ModItems.NESTED_JAW_MORAY, 8, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.BLIND_BARRELEYE, 7, ModItems.REINFORCED_PLANKS, 5),
-            new Request(ModItems.SEEING_SAILFIN, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
-            new Request(ModItems.SPLIT_DEMON_HERRING, 7, ModItems.REINFORCED_PLANKS, 5),
-            new Request(ModItems.ROTTEN_PICKLEFISH, 6, ModItems.REINFORCED_PLANKS, 4),
-            new Request(ModItems.CLEAVER_HATCHETFISH, 7, ModItems.REINFORCED_PLANKS, 5),
-            new Request(ModItems.LIDLESS_EYEBALL_FISH, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
-            new Request(ModItems.ASHEN_SEARING_COD, 8, ModItems.REINFORCED_PLANKS, 6),
-            new Request(ModItems.SCREAMING_SOULSUCKER, 16, ModItems.ABYSSAL_HULL_PLATING, 4),
-            new Request(ModItems.BOILING_PUFFERFISH, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
+            new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
     );
+
+    // Modded aberrant fish pay by their table tier.
+    private static final List<Request> REQUESTS = Stream.concat(BASE_REQUESTS.stream(),
+            ModItems.MODDED_ABERRANT_FISH.entrySet().stream().map(e -> {
+                ModdedAberrantFish.Tier tier = e.getKey().tier();
+                return new Request(e.getValue(), tier.emeralds,
+                        tier.plating ? ModItems.ABYSSAL_HULL_PLATING : ModItems.REINFORCED_PLANKS, tier.bonusCount);
+            })).toList();
 
     private DeepAnglerRequests() {
     }
