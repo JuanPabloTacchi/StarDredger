@@ -4,6 +4,7 @@ All notable changes to StarDredger. Versions follow `mod_version` in `gradle.pro
 
 ## [Unreleased]
 
+- Raise the id cap of Starcatcher's fish registry from 512 to 4096 so worlds load with every aberrant fish registered.
 - 112 aberrant fish for the remaining Starcatcher fish, so every Starcatcher fish has one.
 - 205 aberrant fish based on other fishing mods' fish, one for every fish of Aquaculture, Tide, Hybrid Aquatic, Unusual Fish Mod and Nether Depths Upgrade. Each is caught where its base fish lives (per Starcatcher's own compatibility data), gets likelier with madness and only exists when its mod is installed; none of those mods is required. They have Selling Bin values and can be Deep Angler requests.
 - `/stardredger madness disable|enable|status` turns the madness mechanic off (and back on) for the whole world. While off, everyone's madness stays at 0, so hallucinations, madness-driven monsters and tentacles stop. The setting is saved with the world.
