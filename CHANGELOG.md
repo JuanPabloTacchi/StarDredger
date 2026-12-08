@@ -6,7 +6,7 @@ All notable changes to StarDredger. Versions follow `mod_version` in `gradle.pro
 
 ## [0.1.1]
 
-- Build against Starcatcher 4.4 (wdUtils 2.3) and require Starcatcher 4.4 or newer.
+- Build against Starcatcher 4.4 and require Starcatcher 4.4 or newer.
 
 ## [0.1.0]
 
