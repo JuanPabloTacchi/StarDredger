@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stardredger:item/bloated_ripple_catfish_ai"
+  }
+}

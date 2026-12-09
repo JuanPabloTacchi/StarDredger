@@ -2,16 +2,24 @@ package com.hhunter.stardredger.registry;
 
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.economy.CalmingTeaItem;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Items added by StarDredger.
@@ -39,6 +47,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *     SHARDBACK_HERRING: Aberrant blue herring from Starcatcher, caught where it lives, at night.
  *     INVERTED_JELLY: Aberrant frostbit jelly from Starcatcher, caught where it lives, at night.
  *     MANY_EYED_TUNA: Aberrant bigeye tuna from Starcatcher, caught where it lives, at night.
+ *     MODDED_ABERRANT_FISH: Item of each entry of ModdedAberrantFish, in table order.
  *     SEA_MONSTER_SPAWN_EGG: Spawn egg of the sea monster.
  *     GHOST_SHIP_SPAWN_EGG: Spawn egg of the ghost ship.
  *     LURE_SHIP_SPAWN_EGG: Spawn egg of the lure ship.
@@ -78,6 +87,9 @@ public final class ModItems {
     public static final DeferredItem<Item> SHARDBACK_HERRING = registerAberrantFish("shardback_herring");
     public static final DeferredItem<Item> INVERTED_JELLY = registerAberrantFish("inverted_jelly");
     public static final DeferredItem<Item> MANY_EYED_TUNA = registerAberrantFish("many_eyed_tuna");
+    // Generated aberrations of Starcatcher's and other fishing mods' fish; only catchable when that mod is loaded.
+    private static final Map<ResourceLocation, String> REQUIRED_MOD_BY_ID = new HashMap<>();
+    public static final Map<ModdedAberrantFish.Entry, DeferredItem<Item>> MODDED_ABERRANT_FISH = registerModdedAberrantFish();
 
     public static final DeferredItem<DeferredSpawnEggItem> SEA_MONSTER_SPAWN_EGG = ITEMS.register("sea_monster_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntityTypes.SEA_MONSTER, 0x2B3A4A, 0x7FE0C8, new Item.Properties()));
@@ -96,6 +108,30 @@ public final class ModItems {
 
     private static DeferredItem<Item> registerAberrantFish(String name) {
         return ITEMS.registerSimpleItem(name, new Item.Properties().food(ABERRANT_FISH_FOOD));
+    }
+
+    private static Map<ModdedAberrantFish.Entry, DeferredItem<Item>> registerModdedAberrantFish() {
+        Map<ModdedAberrantFish.Entry, DeferredItem<Item>> items = new LinkedHashMap<>();
+        for (ModdedAberrantFish.Entry entry : ModdedAberrantFish.ENTRIES) {
+            DeferredItem<Item> item = registerAberrantFish(entry.name());
+            items.put(entry, item);
+            REQUIRED_MOD_BY_ID.put(item.getId(), entry.requiredModId());
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
+    /**
+     * Tells whether an item can be obtained in this game: false only for aberrant fish whose base mod is missing.
+     *
+     * Args:
+     *     item: Item to check.
+     *
+     * Returns:
+     *     True unless the item is a modded aberrant fish and its required mod is not loaded.
+     */
+    public static boolean isAvailable(Item item) {
+        String requiredModId = REQUIRED_MOD_BY_ID.get(BuiltInRegistries.ITEM.getKey(item));
+        return requiredModId == null || ModList.get().isLoaded(requiredModId);
     }
 
     /**

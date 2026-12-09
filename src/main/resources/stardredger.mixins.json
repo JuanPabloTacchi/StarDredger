@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.hhunter.stardredger.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RegistryBuilderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

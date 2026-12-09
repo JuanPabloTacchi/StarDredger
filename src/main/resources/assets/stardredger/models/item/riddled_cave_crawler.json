@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "stardredger:item/riddled_cave_crawler_ai"
+  }
+}

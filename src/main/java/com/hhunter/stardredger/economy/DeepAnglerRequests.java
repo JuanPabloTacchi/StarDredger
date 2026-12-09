@@ -2,6 +2,7 @@ package com.hhunter.stardredger.economy;
 
 import com.hhunter.stardredger.StarDredger;
 import com.hhunter.stardredger.registry.ModItems;
+import com.hhunter.stardredger.registry.ModdedAberrantFish;
 import com.hhunter.stardredger.registry.ModVillagers;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 /**
  * The Deep Angler's daily request: each villager asks for one aberrant fish per day and pays a
@@ -47,7 +49,7 @@ public final class DeepAnglerRequests {
     }
 
     // Rarer fish, bigger rewards.
-    private static final List<Request> REQUESTS = List.of(
+    private static final List<Request> BASE_REQUESTS = List.of(
             new Request(ModItems.THREE_EYED_COD, 6, ModItems.REINFORCED_PLANKS, 4),
             new Request(ModItems.HOLLOW_SALMON, 8, ModItems.REINFORCED_PLANKS, 6),
             new Request(ModItems.WEEPING_ANGELFISH, 12, ModItems.ABYSSAL_HULL_PLATING, 2),
@@ -63,6 +65,14 @@ public final class DeepAnglerRequests {
             new Request(ModItems.INVERTED_JELLY, 14, ModItems.ABYSSAL_HULL_PLATING, 3),
             new Request(ModItems.MANY_EYED_TUNA, 16, ModItems.ABYSSAL_HULL_PLATING, 4)
     );
+
+    // Generated aberrant fish pay by their table tier.
+    private static final List<Request> REQUESTS = Stream.concat(BASE_REQUESTS.stream(),
+            ModItems.MODDED_ABERRANT_FISH.entrySet().stream().map(e -> {
+                ModdedAberrantFish.Tier tier = e.getKey().tier();
+                return new Request(e.getValue(), tier.emeralds,
+                        tier.plating ? ModItems.ABYSSAL_HULL_PLATING : ModItems.REINFORCED_PLANKS, tier.bonusCount);
+            })).toList();
 
     private DeepAnglerRequests() {
     }
@@ -114,8 +124,9 @@ public final class DeepAnglerRequests {
 
     // Each villager has its own rotation, so neighbouring anglers usually ask for different fish.
     private static Request todaysRequest(Villager villager, long day) {
+        List<Request> available = REQUESTS.stream().filter(r -> ModItems.isAvailable(r.fish().get())).toList();
         long seed = villager.getUUID().getLeastSignificantBits() + day;
-        return REQUESTS.get((int) Math.floorMod(seed, (long) REQUESTS.size()));
+        return available.get((int) Math.floorMod(seed, (long) available.size()));
     }
 
     private static void give(Player player, ItemStack stack) {
