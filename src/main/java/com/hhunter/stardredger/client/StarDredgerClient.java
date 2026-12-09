@@ -38,6 +38,7 @@ public class StarDredgerClient {
         modEventBus.addListener(MadnessOverlay::onRegisterGuiLayers);
         modEventBus.addListener(ModModelLayers::onRegisterLayers);
         modEventBus.addListener(ModParticleProviders::onRegisterParticleProviders);
+        modEventBus.addListener(AberrantFishModels::onAddLayers);
         modEventBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(ModEntityTypes.SEA_MONSTER.get(), context -> new AbyssalCreatureRenderer<>(context, SEA_MONSTER_SCALE));
             event.registerEntityRenderer(ModEntityTypes.PHANTOM_ROCK.get(), PhantomRockRenderer::new);
